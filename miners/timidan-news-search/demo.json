@@ -1,0 +1,82 @@
+{
+  "registration_id": 7191,
+  "intent": "NEWS_SEARCH_GENERAL",
+  "started_utc": "2026-12-26T03:52:46.105450+00:00",
+  "method": "POST",
+  "path": "/news-search",
+  "scored_field": "brief",
+  "example": {
+    "started_utc": "2026-12-26T03:52:46.105450+00:00",
+    "request": {
+      "query": "energy"
+    },
+    "status": 200,
+    "seconds": 0.594,
+    "response": {
+      "brief": "Energy leads government’s drive to reindustrialise Britain.",
+      "sources": [
+        "https://www.gov.uk/government/news/energy-leads-governments-drive-to-reindustrialise-britain",
+        "https://www.gov.uk/government/news/fosse-green-energy-development-consent-decision-announced",
+        "https://www.gov.uk/government/news/energy-reforms-to-restore-public-control-to-bring-down-bills"
+      ],
+      "result_count": 3,
+      "answer": "UK government press releases, newest first (UTC)\n2026-12-22 — Energy leads government’s drive to reindustrialise Britain\n2026-12-22 — Fosse Green Energy development consent decision announced\n2026-12-18 — Energy reforms to restore public control to bring down bills"
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:52:46.699328+00:00",
+    "request": {
+      "query": "NHS"
+    },
+    "status": 200,
+    "seconds": 0.591,
+    "response": {
+      "brief": "A UK government release on 2026-12-09 covers NHS.",
+      "sources": [
+        "https://www.gov.uk/government/news/sussex-review-sets-out-terms-of-reference-for-investigation",
+        "https://www.gov.uk/government/news/health-secretary-sets-plan-for-nhs-to-eradicate-corridor-care",
+        "https://www.gov.uk/government/news/flu-hospitalisations-almost-double"
+      ],
+      "result_count": 3,
+      "answer": "UK government press releases, newest first (UTC)\n2026-12-09 — Sussex review sets out terms of reference for investigation | Terms of reference published for the independent review into University Hospitals Sussex NHS Foundation Trust maternity and neonatal services.\n2026-12-06 — Health Secretary sets out plan for NHS to eradicate corridor care\n2026-12-02 — Flu hospitalisations almost double | Flu hospital admissions up nearly 80% in a week as NHS prepares for winter pressures."
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:52:47.719483+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.44,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "refusal": {
+      "started_utc": "2026-12-26T03:52:47.290475+00:00",
+      "request": {
+        "query": "{}"
+      },
+      "status": 422,
+      "seconds": 0.429,
+      "response": {
+        "error": "Use a short public topic or organisation name for UK government news."
+      }
+    },
+    "revision": {
+      "started_utc": "2026-12-26T03:52:48.159542+00:00",
+      "request": {
+        "query": "Latest UK news about farming"
+      },
+      "status": 200,
+      "seconds": 0.547,
+      "response": {
+        "brief": "A UK government release on 2026-12-21 covers farming.",
+        "sources": [
+          "https://www.gov.uk/government/news/environment-secretary-hails-british-farmers-and-food-producers-at-the-heart-of-christmas"
+        ],
+        "result_count": 1,
+        "answer": "UK government press releases, newest first (UTC)\n2026-12-21 — Environment Secretary hails British farmers and food producers at the “heart of Christmas” | Dame Angela Eagle pays tribute to the 4 million people working in food and farming who put Christmas dinner on our tables every year"
+      }
+    }
+  }
+}

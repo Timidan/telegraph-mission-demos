@@ -1,0 +1,69 @@
+{
+  "registration_id": 7190,
+  "intent": "SENTIMENT_ANALYSIS_GENERAL",
+  "started_utc": "2026-12-26T03:52:43.877990+00:00",
+  "method": "POST",
+  "path": "/sentiment-analysis",
+  "scored_field": "sentiment",
+  "example": {
+    "started_utc": "2026-12-26T03:52:43.877990+00:00",
+    "request": {
+      "text": "Friendly helpful and answered everything I needed."
+    },
+    "status": 200,
+    "seconds": 0.436,
+    "response": {
+      "sentiment": "Positive",
+      "score": 1.0,
+      "reason": "Matched friendly, helpful."
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:52:44.314428+00:00",
+    "request": {
+      "text": "The queue was not short and the service was terrible, but the staff were helpful."
+    },
+    "status": 200,
+    "seconds": 0.444,
+    "response": {
+      "sentiment": "Mixed",
+      "score": 0.0,
+      "reason": "Matched terrible, helpful."
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:52:45.206831+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.444,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "refusal": {
+      "started_utc": "2026-12-26T03:52:44.758833+00:00",
+      "request": {
+        "text": "Was the service good?"
+      },
+      "status": 422,
+      "seconds": 0.448,
+      "response": {
+        "error": "no supported sentiment evidence in text"
+      }
+    },
+    "revision": {
+      "started_utc": "2026-12-26T03:52:45.650983+00:00",
+      "request": {
+        "text": "I expected more. Two days in, it fell apart."
+      },
+      "status": 200,
+      "seconds": 0.451,
+      "response": {
+        "sentiment": "Negative",
+        "score": -1.0,
+        "reason": "Matched i expected more, fell apart."
+      }
+    }
+  }
+}

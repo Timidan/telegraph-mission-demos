@@ -1,0 +1,61 @@
+version: '1'
+kind: miner
+slug: timidan-news-search
+protocol: generic
+name: UK government news search
+description: Find recent UK government press releases about a public topic, organisation
+  or event. Return up to three dated headlines, the number of cited releases and their
+  GOV.UK links.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /news-search
+  external_path: /s2p2/miners/news-search
+  method: POST
+  description: Find recent UK government press releases about a public topic, organisation
+    or event. Return up to three dated headlines, the number of cited releases and
+    their GOV.UK links.
+  intents:
+  - NEWS_SEARCH_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: query
+        type: string
+        description: A short public English topic or name, such as energy. Only public
+          search text is appropriate because it goes to GOV.UK.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: brief
+  supported_intents:
+  - NEWS_SEARCH_GENERAL
+intent_mapping:
+  NEWS_SEARCH_GENERAL:
+    endpoint: /news-search
+    input:
+      query:
+        from: query
+    output:
+      brief:
+        path: brief
+errors:
+  message_path: error
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - brief
+  properties:
+    brief:
+      type: string
+      minLength: 1
+      maxLength: 80

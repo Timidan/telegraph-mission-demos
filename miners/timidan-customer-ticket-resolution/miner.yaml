@@ -1,0 +1,67 @@
+version: '1'
+kind: miner
+slug: timidan-customer-ticket-resolution
+protocol: generic
+name: Support ticket outcomes
+description: Trace a documented fix, failed attempt or reopened issue in a chronological
+  English support ticket. Return the latest supported outcome, recorded actions and
+  cited references.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /customer-ticket-resolution
+  external_path: /s2p2/miners/customer-ticket-resolution
+  method: POST
+  description: Trace a documented fix, failed attempt or reopened issue in a chronological
+    English support ticket. Return the latest supported outcome, recorded actions
+    and cited references.
+  intents:
+  - CUSTOMER_TICKET_RESOLUTION_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: ticket
+        type: string
+        description: One redacted English ticket in chronological order. Include any
+          actions and outcome. Optional ISO dates, speaker labels and explicit status
+          lines are accepted.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: brief
+  supported_intents:
+  - CUSTOMER_TICKET_RESOLUTION_GENERAL
+intent_mapping:
+  CUSTOMER_TICKET_RESOLUTION_GENERAL:
+    endpoint: /customer-ticket-resolution
+    input:
+      ticket:
+        from: ticket
+    output:
+      resolved:
+        path: resolved
+      brief:
+        path: brief
+errors:
+  message_path: error
+input_schema:
+  type: object
+  required:
+  - ticket
+  properties:
+    ticket:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - resolved
+  - brief
+  properties:
+    resolved:
+      type: boolean
+    brief:
+      type: string
+      minLength: 1
+      maxLength: 80

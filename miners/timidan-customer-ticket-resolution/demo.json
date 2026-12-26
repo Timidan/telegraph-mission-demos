@@ -1,0 +1,82 @@
+{
+  "registration_id": 7189,
+  "intent": "CUSTOMER_TICKET_RESOLUTION_GENERAL",
+  "started_utc": "2026-12-26T03:52:41.654228+00:00",
+  "method": "POST",
+  "path": "/customer-ticket-resolution",
+  "scored_field": "brief",
+  "example": {
+    "started_utc": "2026-12-26T03:52:41.654228+00:00",
+    "request": {
+      "ticket": "I cleared cache and cookies for medusa. This cleared out the dead shows. Deleting a show works now."
+    },
+    "status": 200,
+    "seconds": 0.457,
+    "response": {
+      "resolved": true,
+      "steps": [
+        "I cleared cache and cookies for medusa."
+      ],
+      "sources": [],
+      "brief": "It worked after the reporter cleared cache and cookies for medusa.",
+      "resolution": "I cleared cache and cookies for medusa."
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:52:42.112092+00:00",
+    "request": {
+      "ticket": "Customer: I cannot print.\nAgent: I restarted the spooler (KB-104).\nCustomer: It works now. The error came back."
+    },
+    "status": 200,
+    "seconds": 0.431,
+    "response": {
+      "resolved": false,
+      "steps": [
+        "The agent restarted the spooler (KB-104)."
+      ],
+      "sources": [
+        "KB-104"
+      ],
+      "brief": "The issue remains open after the recorded steps."
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:52:42.982705+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.436,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "refusal": {
+      "started_utc": "2026-12-26T03:52:42.543301+00:00",
+      "request": {
+        "ticket": "Status: closed"
+      },
+      "status": 422,
+      "seconds": 0.439,
+      "response": {
+        "error": "Provide an explicit open or resolved status. Closure alone is ambiguous."
+      }
+    },
+    "revision": {
+      "started_utc": "2026-12-26T03:52:43.418424+00:00",
+      "request": {
+        "ticket": "Agent: I replaced the cable.\nUser: It works now."
+      },
+      "status": 200,
+      "seconds": 0.424,
+      "response": {
+        "resolved": true,
+        "steps": [
+          "The agent replaced the cable."
+        ],
+        "sources": [],
+        "brief": "It worked after the agent replaced the cable.",
+        "resolution": "The agent replaced the cable."
+      }
+    }
+  }
+}

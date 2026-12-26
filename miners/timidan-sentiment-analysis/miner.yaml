@@ -1,0 +1,63 @@
+version: '1'
+kind: miner
+slug: timidan-sentiment-analysis
+protocol: generic
+name: English feedback polarity
+description: Label literal English feedback Positive, Negative, Neutral or Mixed.
+  Show matched terms and a signed score, accounting for negation, emphasis and contrasting
+  clauses.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /sentiment-analysis
+  external_path: /s2p2/miners/sentiment-analysis
+  method: POST
+  description: Label literal English feedback Positive, Negative, Neutral or Mixed.
+    Show matched terms and a signed score, accounting for negation, emphasis and contrasting
+    clauses.
+  intents:
+  - SENTIMENT_ANALYSIS_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: text
+        type: string
+        description: A short English review or service comment expressing an opinion.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: sentiment
+  supported_intents:
+  - SENTIMENT_ANALYSIS_GENERAL
+intent_mapping:
+  SENTIMENT_ANALYSIS_GENERAL:
+    endpoint: /sentiment-analysis
+    input:
+      text:
+        from: text
+    output:
+      sentiment:
+        path: sentiment
+errors:
+  message_path: error
+input_schema:
+  type: object
+  required:
+  - text
+  properties:
+    text:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - sentiment
+  properties:
+    sentiment:
+      type: string
+      enum:
+      - Positive
+      - Negative
+      - Neutral
+      - Mixed
