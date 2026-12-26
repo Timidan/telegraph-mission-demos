@@ -1,0 +1,94 @@
+{
+  "registration_id": 6672,
+  "intent": "RETURN_POLICY_VERIFY_GENERAL",
+  "started_utc": "2026-12-26T03:31:02.929012+00:00",
+  "method": "POST",
+  "path": "/return-policy-verify",
+  "scored_field": "return_window_days",
+  "example": {
+    "started_utc": "2026-12-26T03:31:02.929012+00:00",
+    "request": {
+      "retailer": "IKEA US (unopened)"
+    },
+    "status": 200,
+    "seconds": 0.926,
+    "response": {
+      "retailer": "IKEA US",
+      "return_window_days": 365,
+      "conditions": [
+        "New and unopened items.",
+        "Proof of purchase required. Separate mattress and excluded-item rules apply."
+      ],
+      "verified": true,
+      "sources": [
+        "https://www.ikea.com/us/en/customer-service/returns-claims/"
+      ],
+      "checked_at": "2026-12-26T03:31:03+00:00"
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:31:03.855626+00:00",
+    "request": {
+      "retailer": "IKEA US (opened)"
+    },
+    "status": 200,
+    "seconds": 0.795,
+    "response": {
+      "retailer": "IKEA US",
+      "return_window_days": 180,
+      "conditions": [
+        "Opened items.",
+        "Proof of purchase required. Separate mattress and excluded-item rules apply."
+      ],
+      "verified": true,
+      "sources": [
+        "https://www.ikea.com/us/en/customer-service/returns-claims/"
+      ],
+      "checked_at": "2026-12-26T03:31:04+00:00"
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:31:05.855154+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.466,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "started_utc": "2026-12-26T03:31:04.650946+00:00",
+      "request": {
+        "retailer": "Apple Store US"
+      },
+      "status": 200,
+      "seconds": 0.744,
+      "response": {
+        "retailer": "Apple Store US",
+        "return_window_days": 14,
+        "conditions": [
+          "Standard US direct retail purchase. Count from receipt of the product.",
+          "Receipt, original condition, parts, accessories and packaging required.",
+          "Special exclusions and seasonal extensions are outside this standard window."
+        ],
+        "verified": true,
+        "sources": [
+          "https://www.apple.com/legal/sales-support/sales-policies/retail_us.html"
+        ],
+        "checked_at": "2026-12-26T03:31:05+00:00"
+      }
+    },
+    "refusal": {
+      "started_utc": "2026-12-26T03:31:05.395324+00:00",
+      "request": {
+        "retailer": "IKEA US (mattress)"
+      },
+      "status": 422,
+      "seconds": 0.46,
+      "response": {
+        "error": "Use Apple Store US, IKEA US (unopened) or IKEA US (opened)."
+      }
+    }
+  }
+}

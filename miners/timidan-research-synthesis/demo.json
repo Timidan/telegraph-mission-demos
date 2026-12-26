@@ -1,0 +1,82 @@
+{
+  "registration_id": 6714,
+  "intent": "RESEARCH_SYNTHESIS_GENERAL",
+  "started_utc": "2026-12-26T03:18:48.861187+00:00",
+  "method": "POST",
+  "path": "/research-synthesis",
+  "scored_field": "brief",
+  "example": {
+    "request": {
+      "question": "Pool disjoint samples for first-pass yield:\n[West audit] 39/40\n[Central audit] 8/10\n[North audit] 55/60"
+    },
+    "status": 200,
+    "seconds": 0.501,
+    "response": {
+      "answer": "first-pass yield. Pooling the disjoint samples gives 102/110 (92.73%). The spread is 17.50 percentage points. By source: West audit 39/40 (97.50%), North audit 55/60 (91.67%), Central audit 8/10 (80.00%).",
+      "source_count": 3,
+      "sources": [
+        "West audit",
+        "North audit",
+        "Central audit"
+      ],
+      "brief": "Pooling the disjoint samples gives 102/110 (92.73%)."
+    },
+    "started_utc": "2026-12-26T03:18:48.861187+00:00"
+  },
+  "second_example": {
+    "request": {
+      "question": "Pool disjoint samples for completion:\n[Morning intake] 30/40\n[Afternoon intake] 29/30\n[Evening intake] 19/30"
+    },
+    "status": 200,
+    "seconds": 0.447,
+    "response": {
+      "answer": "completion. Pooling the disjoint samples gives 78/100 (78.00%). The spread is 33.33 percentage points. By source: Afternoon intake 29/30 (96.67%), Morning intake 30/40 (75.00%), Evening intake 19/30 (63.33%).",
+      "source_count": 3,
+      "sources": [
+        "Afternoon intake",
+        "Morning intake",
+        "Evening intake"
+      ],
+      "brief": "Pooling the disjoint samples gives 78/100 (78.00%)."
+    },
+    "started_utc": "2026-12-26T03:20:07.600540+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.47,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "question": "Compare rates for handoff:\n[Site A] 18/20\n[Site B] 16/20"
+      },
+      "status": 200,
+      "seconds": 0.53,
+      "response": {
+        "answer": "handoff. Across 2 sources, the observed rate ranges from 80.00% to 90.00%. The spread is 10.00 percentage points. By source: Site A 18/20 (90.00%), Site B 16/20 (80.00%). The source groups are compared separately because overlap is unspecified.",
+        "source_count": 2,
+        "sources": [
+          "Site A",
+          "Site B"
+        ],
+        "brief": "Across 2 sources, the observed rate ranges from 80.00% to 90.00%."
+      },
+      "started_utc": "2026-12-21T03:05:01.821416+00:00"
+    },
+    "refusal": {
+      "request": {
+        "question": "Compare rates for handoff:\n[Site A] 18/20\n[Site A] 16/20"
+      },
+      "status": 422,
+      "seconds": 0.46,
+      "response": {
+        "error": "Each source needs a unique name and valid counts."
+      },
+      "started_utc": "2026-12-21T03:05:01.821416+00:00"
+    }
+  }
+}

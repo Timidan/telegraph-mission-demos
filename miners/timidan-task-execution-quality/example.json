@@ -1,0 +1,4 @@
+{
+  "task": "Return arrivals and departures from the row with the highest demand as JSON. Award 5 points per correct numeric field.\nsite,arrivals,departures,demand\nA,19,25,8\nB,33,16,10\nC,20,17,4",
+  "result": "{\"departures\":16,\"arrivals\":33}"
+}

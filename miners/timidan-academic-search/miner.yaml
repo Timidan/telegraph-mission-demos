@@ -1,0 +1,41 @@
+version: '1'
+kind: miner
+slug: timidan-academic-search
+protocol: generic
+name: Scholarly literature search
+description: Find published research with titles and DOI links. Supply a topic and
+  any publication dates in the query.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /academic-search
+  external_path: /s2p2/miners/academic-search
+  method: POST
+  description: Find published research with titles and DOI links. Supply a topic and
+    any publication dates in the query.
+  intents:
+  - ACADEMIC_SEARCH_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: query
+        type: string
+        description: Topic or question to search scholarly papers for
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: brief
+  supported_intents:
+  - ACADEMIC_SEARCH_GENERAL
+intent_mapping:
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /academic-search
+    input:
+      query:
+        from: query
+    output:
+      brief:
+        path: brief
+errors:
+  message_path: error

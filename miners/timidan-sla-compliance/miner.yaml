@@ -1,0 +1,55 @@
+version: '1'
+kind: miner
+slug: timidan-sla-compliance
+protocol: generic
+name: Service availability
+description: Calculate uptime over a supplied period and compare it to an optional
+  SLA. Count overlapping outages once and remove excluded maintenance from eligible
+  time.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /sla-compliance
+  external_path: /s2p2/miners/sla-compliance
+  method: POST
+  description: Calculate uptime over a supplied period and compare it to an optional
+    SLA. Count overlapping outages once and remove excluded maintenance from eligible
+    time.
+  intents:
+  - SLA_COMPLIANCE_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: service
+        type: string
+        description: The service
+        intents:
+        - '*'
+      - name: period
+        type: string
+        description: Period to measure, e.g. last 30 days
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: uptime_pct
+  supported_intents:
+  - SLA_COMPLIANCE_GENERAL
+intent_mapping:
+  SLA_COMPLIANCE_GENERAL:
+    endpoint: /sla-compliance
+    input:
+      service:
+        from: service
+      period:
+        from: period
+        how: Preserve the period with all supplied downtime and exclusion intervals.
+    output:
+      service:
+        path: service
+      uptime_pct:
+        path: uptime_pct
+      period:
+        path: period
+errors:
+  message_path: error

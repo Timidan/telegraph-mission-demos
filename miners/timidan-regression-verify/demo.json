@@ -1,0 +1,73 @@
+{
+  "registration_id": 6654,
+  "intent": "REGRESSION_VERIFY_GENERAL",
+  "started_utc": "2026-12-26T03:18:40.251926+00:00",
+  "method": "POST",
+  "path": "/regression-verify",
+  "scored_field": "regression_found",
+  "example": {
+    "request": {
+      "change": "Payments CI, same test suite. Before: 117 passed, 0 failed. After: 115 passed, 2 failed."
+    },
+    "status": 200,
+    "seconds": 0.451,
+    "response": {
+      "regression_found": true,
+      "verdict": "fail",
+      "failing_tests": [],
+      "summary": "At least 2 previously passing tests now fail. Only aggregate counts for 117 tests were supplied."
+    },
+    "started_utc": "2026-12-26T03:18:40.251926+00:00"
+  },
+  "second_example": {
+    "request": {
+      "change": "invoice-api 1012 -> 1013: total.tax pass -> pass; report.print pass -> fail; email.send fail -> fail"
+    },
+    "status": 200,
+    "seconds": 0.457,
+    "response": {
+      "regression_found": true,
+      "verdict": "fail",
+      "failing_tests": [
+        "report.print"
+      ],
+      "summary": "invoice-api 1012 -> 1013 compared 3 supplied tests. 1 newly failing, 1 already failing, 0 fixed."
+    },
+    "started_utc": "2026-12-26T03:20:05.164698+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.439,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "change": "Inventory sync: identical tests. Baseline: 38 passed, 3 failed. Candidate: 41 passed, 0 failed."
+      },
+      "status": 200,
+      "seconds": 0.45,
+      "response": {
+        "regression_found": false,
+        "verdict": "pass",
+        "failing_tests": [],
+        "summary": "All tests in the candidate passed. Only aggregate counts for 41 tests were supplied."
+      },
+      "started_utc": "2026-12-21T03:13:30.090100+00:00"
+    },
+    "refusal": {
+      "request": {
+        "change": "Search CI, identical tests. Baseline: 27 passed, 3 failed. Candidate: 27 passed, 3 failed."
+      },
+      "status": 422,
+      "seconds": 0.47,
+      "response": {
+        "error": "Aggregate counts cannot distinguish new failures from existing failures."
+      },
+      "started_utc": "2026-12-21T03:13:30.090100+00:00"
+    }
+  }
+}

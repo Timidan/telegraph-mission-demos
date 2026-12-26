@@ -1,0 +1,72 @@
+{
+  "registration_id": 6504,
+  "intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+  "started_utc": "2026-12-26T03:18:28.819616+00:00",
+  "method": "POST",
+  "path": "/invoice-ledger-reconcile",
+  "scored_field": "reconciled",
+  "example": {
+    "request": {
+      "invoice": "INV-3064 USD 843.19",
+      "ledger": "invoice,currency,amount,status\nINV-3064,USD,843.18,posted"
+    },
+    "status": 200,
+    "seconds": 0.448,
+    "response": {
+      "reconciled": false,
+      "discrepancy": 0.01,
+      "explanation": "INV-3064 USD 843.19 compared with 1 posting net 843.18. invoice minus ledger 0.01."
+    },
+    "started_utc": "2026-12-26T03:18:28.819616+00:00"
+  },
+  "second_example": {
+    "request": {
+      "invoice": "INV-9292 USD 168.00",
+      "ledger": "invoice,currency,amount,status\nINV-9292,USD,65.00,posted\nINV-9292,USD,103.00,posted"
+    },
+    "status": 200,
+    "seconds": 0.443,
+    "response": {
+      "reconciled": true,
+      "discrepancy": 0.0,
+      "explanation": "INV-9292 USD 168.00 compared with 2 postings net 168.00 (+65.00 +103.00)."
+    },
+    "started_utc": "2026-12-26T03:20:10.288600+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.419,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "invoice": "Invoice B-777 total GBP 1040.50",
+        "ledger": "[{\"invoice\":\"B-777\",\"amount\":\"1040.50\",\"currency\":\"GBP\",\"status\":\"posted\"},{\"invoice\":\"B-778\",\"amount\":\"17.25\",\"currency\":\"GBP\",\"status\":\"posted\"}]"
+      },
+      "status": 200,
+      "seconds": 0.57,
+      "response": {
+        "reconciled": true,
+        "discrepancy": 0.0,
+        "explanation": "B-777 GBP 1040.50 compared with 1 posting net 1040.50."
+      },
+      "started_utc": "2026-12-21T00:11:57.643469+00:00"
+    },
+    "refusal": {
+      "request": {
+        "invoice": "INV-441 EUR 152.00",
+        "ledger": "Finance archive, May 2026"
+      },
+      "status": 422,
+      "seconds": 2.64,
+      "response": {
+        "error": "Each payment must have a clear status and invoice reference."
+      },
+      "started_utc": "2026-12-21T00:11:57.643469+00:00"
+    }
+  }
+}

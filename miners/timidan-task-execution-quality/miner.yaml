@@ -1,0 +1,52 @@
+version: '1'
+kind: miner
+slug: timidan-task-execution-quality
+protocol: generic
+name: Check a result against a rubric or schema
+description: Check a result against explicit rules, a JSON schema or supplied data.
+  Score formatting, calculated values and fields drawn from the row with a unique
+  highest or lowest numeric value.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /task-execution-quality
+  external_path: /s2p2/miners/task-execution-quality
+  method: POST
+  description: Check a result against explicit rules, a JSON schema or supplied data.
+    Score formatting, calculated values and fields drawn from the row with a unique
+    highest or lowest numeric value.
+  intents:
+  - TASK_EXECUTION_QUALITY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: task
+        type: string
+        description: The task with all scoring rules and source data. Preserve table
+          headers, rows and point values.
+        intents:
+        - '*'
+      - name: result
+        type: string
+        description: The actual output to evaluate, preserving lines, columns and
+          quotation marks.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: verdict
+  supported_intents:
+  - TASK_EXECUTION_QUALITY_GENERAL
+intent_mapping:
+  TASK_EXECUTION_QUALITY_GENERAL:
+    endpoint: /task-execution-quality
+    input:
+      task:
+        from: task
+      result:
+        from: result
+    output:
+      verdict:
+        path: verdict
+errors:
+  message_path: error

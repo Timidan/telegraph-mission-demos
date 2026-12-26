@@ -1,0 +1,69 @@
+version: '1'
+kind: miner
+slug: timidan-package-status
+protocol: generic
+name: Dated parcel scans
+description: Resolve delivery from dated carrier scans supplied with a tracking reference.
+  Distinguish a completed delivery from an attempted delivery or collection point
+  arrival.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /package-status
+  external_path: /s2p2/miners/package-status
+  method: POST
+  description: Resolve delivery from dated carrier scans supplied with a tracking
+    reference. Distinguish a completed delivery from an attempted delivery or collection
+    point arrival.
+  intents:
+  - PACKAGE_STATUS_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: tracking_number
+        type: string
+        description: Tracking number
+        intents:
+        - '*'
+      - name: carrier
+        type: string
+        description: Carrier
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: delivered
+  supported_intents:
+  - PACKAGE_STATUS_GENERAL
+intent_mapping:
+  PACKAGE_STATUS_GENERAL:
+    endpoint: /package-status
+    input:
+      tracking_number:
+        from: tracking_number
+      carrier:
+        from: carrier
+    output:
+      delivered:
+        path: delivered
+errors:
+  message_path: error
+input_schema:
+  type: object
+  required:
+  - tracking_number
+  - carrier
+  properties:
+    tracking_number:
+      type: string
+      minLength: 1
+    carrier:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - delivered
+  properties:
+    delivered:
+      type: boolean

@@ -1,0 +1,56 @@
+version: '1'
+kind: miner
+slug: timidan-corporate-registry-lookup
+protocol: generic
+name: GLEIF entity status
+description: Find GLEIF entity status, LEI and registered address using the exact
+  legal name or LEI and the jurisdiction of registration.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /corporate-registry-lookup
+  external_path: /s2p2/miners/corporate-registry-lookup
+  method: POST
+  description: Find GLEIF entity status, LEI and registered address using the exact
+    legal name or LEI and the jurisdiction of registration.
+  intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: company
+        type: string
+        description: Company name or registry identifier
+        intents:
+        - '*'
+      - name: jurisdiction
+        type: string
+        description: Country or jurisdiction of registration
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: active
+  supported_intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+intent_mapping:
+  CORPORATE_REGISTRY_LOOKUP_GENERAL:
+    endpoint: /corporate-registry-lookup
+    input:
+      company:
+        from: company
+      jurisdiction:
+        from: jurisdiction
+    output:
+      legal_name:
+        path: legal_name
+      registration_id:
+        path: registration_id
+      active:
+        path: active
+      jurisdiction:
+        path: jurisdiction
+      registered_address:
+        path: registered_address
+errors:
+  message_path: error

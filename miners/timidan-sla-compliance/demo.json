@@ -1,0 +1,66 @@
+{
+  "registration_id": 6674,
+  "intent": "SLA_COMPLIANCE_GENERAL",
+  "started_utc": "2026-12-26T03:18:42.978501+00:00",
+  "method": "POST",
+  "path": "/sla-compliance",
+  "scored_field": "uptime_pct",
+  "example": {
+    "request": {
+      "service": "Checkout API, SLA 99.95%",
+      "period": "2026-11 UTC; down 2026-11-03T09:00Z to 2026-11-03T09:18Z; down 2026-11-03T09:12Z to 2026-11-03T09:30Z; exclude 2026-11-03T09:10Z to 2026-11-03T09:15Z"
+    },
+    "status": 200,
+    "seconds": 0.453,
+    "response": {
+      "service": "Checkout API",
+      "period": "2026-11 UTC",
+      "uptime_pct": 99.942123,
+      "sla_target_pct": 99.95,
+      "compliant": false
+    },
+    "started_utc": "2026-12-26T03:18:42.978501+00:00"
+  },
+  "second_example": {
+    "request": {
+      "service": "Orders, SLA 99.9%",
+      "period": "last 24 hours; 2 minutes downtime"
+    },
+    "status": 200,
+    "seconds": 0.626,
+    "response": {
+      "service": "Orders",
+      "period": "last 24 hours",
+      "uptime_pct": 99.861111,
+      "sla_target_pct": 99.9,
+      "compliant": false
+    },
+    "started_utc": "2026-12-26T03:20:06.006119+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.448,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "service": "Ingest, SLA 99.5%",
+        "period": "last 24 hours; 6 minutes downtime"
+      },
+      "status": 200,
+      "seconds": 0.51,
+      "response": {
+        "service": "Ingest",
+        "period": "last 24 hours",
+        "uptime_pct": 99.583333,
+        "sla_target_pct": 99.5,
+        "compliant": true
+      },
+      "started_utc": "2026-12-20T21:05:30.341197+00:00"
+    }
+  }
+}

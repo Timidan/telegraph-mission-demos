@@ -1,0 +1,74 @@
+{
+  "registration_id": 7030,
+  "intent": "PACKAGE_STATUS_GENERAL",
+  "started_utc": "2026-12-26T03:20:08.936402+00:00",
+  "method": "POST",
+  "path": "/package-status",
+  "scored_field": "delivered",
+  "example": {
+    "request": {
+      "tracking_number": "LP-34857",
+      "carrier": "Linden Post. Tracking LP-34857\n2026-11-04T13:18Z | Picked up by recipient | Harbor Point\n2026-11-04T14:01+01:00 | Ready for pickup | Harbor Point"
+    },
+    "status": 200,
+    "seconds": 0.444,
+    "response": {
+      "carrier": "Linden Post",
+      "tracking_number": "LP-34857",
+      "status": "delivered",
+      "delivered": true,
+      "last_update": "2026-11-04T13:18:00+00:00",
+      "basis": "Recipient handoff per supplied scans",
+      "last_location": "Harbor Point"
+    },
+    "started_utc": "2026-12-26T03:20:08.936402+00:00"
+  },
+  "second_example": {
+    "request": {
+      "tracking_number": "Package status on 2026-03-12: tracking scans: 2026-03-12 delivered to recipient; 2026-03-10 dispatched. Has the package been delivered?",
+      "carrier": "Package status on 2026-03-12: tracking scans: 2026-03-12 delivered to recipient; 2026-03-10 dispatched. Has the package been delivered?"
+    },
+    "status": 200,
+    "seconds": 0.474,
+    "response": {
+      "status": "delivered",
+      "delivered": true
+    },
+    "started_utc": "2026-12-26T03:18:52.552475+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.452,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "tracking_number": "Parcel status on 2026-05-21: scans: 2026-05-20 accepted; 2026-05-21 delivered to pickup point. What is the latest status?",
+        "carrier": "Parcel status on 2026-05-21: scans: 2026-05-20 accepted; 2026-05-21 delivered to pickup point. What is the latest status?"
+      },
+      "status": 200,
+      "seconds": 0.51,
+      "response": {
+        "status": "delivered to pickup point",
+        "delivered": false
+      },
+      "started_utc": "2026-12-22T20:45:33.758583+00:00"
+    },
+    "refusal": {
+      "request": {
+        "tracking_number": "Parcel status on 2026-05-21: scans: 2026-05-21 delivered; 2026-05-21 pending. What is the latest status?",
+        "carrier": "Parcel status on 2026-05-21: scans: 2026-05-21 delivered; 2026-05-21 pending. What is the latest status?"
+      },
+      "status": 422,
+      "seconds": 0.51,
+      "response": {
+        "error": "Require one unambiguous event per day through the snapshot."
+      },
+      "started_utc": "2026-12-22T20:45:33.758583+00:00"
+    }
+  }
+}

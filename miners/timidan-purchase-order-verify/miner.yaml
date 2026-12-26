@@ -1,0 +1,50 @@
+version: '1'
+kind: miner
+slug: timidan-purchase-order-verify
+protocol: generic
+name: Purchase register verification
+description: Check a supplied purchase order against its register or approval record.
+  Match the order number, supplier, currency, amount and status.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /purchase-order-verify
+  external_path: /s2p2/miners/purchase-order-verify
+  method: POST
+  description: Check a supplied purchase order against its register or approval record.
+    Match the order number, supplier, currency, amount and status.
+  intents:
+  - PURCHASE_ORDER_VERIFY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: po_number
+        type: string
+        description: Order identifier and any supplied order fields. Preserve the
+          reference record if attached.
+        intents:
+        - '*'
+      - name: vendor
+        type: string
+        description: Claimed supplier name with any supplied register, ERP extract
+          or JSON evidence needed for comparison.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: verified
+  supported_intents:
+  - PURCHASE_ORDER_VERIFY_GENERAL
+intent_mapping:
+  PURCHASE_ORDER_VERIFY_GENERAL:
+    endpoint: /purchase-order-verify
+    input:
+      po_number:
+        from: po_number
+      vendor:
+        from: vendor
+    output:
+      verified:
+        path: verified
+errors:
+  message_path: error

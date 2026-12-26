@@ -1,0 +1,97 @@
+{
+  "registration_id": 6710,
+  "intent": "VENDOR_VERIFY_GENERAL",
+  "started_utc": "2026-12-26T03:31:06.767206+00:00",
+  "method": "POST",
+  "path": "/vendor-verify",
+  "scored_field": "valid",
+  "example": {
+    "started_utc": "2026-12-26T03:31:06.767206+00:00",
+    "request": {
+      "vendor": "Google Ireland Limited",
+      "vat_number": "IE6388047V"
+    },
+    "status": 200,
+    "seconds": 0.812,
+    "response": {
+      "vendor": "Google Ireland Limited",
+      "vat_number": "IE6388047V",
+      "valid": true,
+      "registered_name": "GOOGLE IRELAND LIMITED",
+      "as_of": "2026-12-26T03:31:07.496Z",
+      "basis": "VIES confirmed the VAT number and returned the same legal name.",
+      "source": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IE/vat/6388047V"
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:32:08.624457+00:00",
+    "request": {
+      "vendor": "SA DPU PROXIMUS",
+      "vat_number": "BE0202239951"
+    },
+    "status": 200,
+    "seconds": 2.863,
+    "response": {
+      "vendor": "SA DPU PROXIMUS",
+      "vat_number": "BE0202239951",
+      "valid": true,
+      "registered_name": "SA DPU PROXIMUS",
+      "as_of": "2026-12-26T03:32:11.400Z",
+      "basis": "VIES confirmed the VAT number and returned the same legal name.",
+      "source": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/BE/vat/0202239951"
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:32:11.487768+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.479,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "started_utc": "2026-12-26T03:32:07.903737+00:00",
+      "request": {
+        "vendor": "APPLE DISTRIBUTION INTERNATIONAL LTD",
+        "vat_number": "IE9700053D"
+      },
+      "status": 200,
+      "seconds": 0.72,
+      "response": {
+        "vendor": "APPLE DISTRIBUTION INTERNATIONAL LTD",
+        "vat_number": "IE9700053D",
+        "valid": true,
+        "registered_name": "APPLE DISTRIBUTION INTERNATIONAL LTD",
+        "as_of": "2026-12-26T03:32:08.538Z",
+        "basis": "VIES confirmed the VAT number and returned the same legal name.",
+        "source": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IE/vat/9700053D"
+      }
+    },
+    "refusal": {
+      "started_utc": "2026-12-26T03:31:07.579120+00:00",
+      "request": {
+        "vendor": "Fictional Example Holdings",
+        "vat_number": "IE6388047V"
+      },
+      "status": 422,
+      "seconds": 0.727,
+      "response": {
+        "error": "The returned name does not confirm this vendor."
+      }
+    },
+    "refusal2": {
+      "started_utc": "2026-12-26T03:31:08.306599+00:00",
+      "request": {
+        "vendor": "Apple Distribution International Limited",
+        "vat_number": "IE9700053D"
+      },
+      "status": 422,
+      "seconds": 0.711,
+      "response": {
+        "error": "The returned name does not confirm this vendor."
+      }
+    }
+  }
+}

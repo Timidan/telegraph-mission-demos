@@ -1,0 +1,41 @@
+version: '1'
+kind: miner
+slug: timidan-stock-price-us-equity
+protocol: generic
+name: US equity quote
+description: Read a recent USD regular-session quote for a US equity ticker from Yahoo
+  Finance. Quotes may be delayed.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /stock-price-us-equity
+  external_path: /s2p2/miners/stock-price-us-equity
+  method: POST
+  description: Read a recent USD regular-session quote for a US equity ticker from
+    Yahoo Finance. Quotes may be delayed.
+  intents:
+  - STOCK_PRICE_US_EQUITY
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: ticker
+        type: string
+        description: Stock ticker, e.g. AAPL
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: price_usd
+  supported_intents:
+  - STOCK_PRICE_US_EQUITY
+intent_mapping:
+  STOCK_PRICE_US_EQUITY:
+    endpoint: /stock-price-us-equity
+    input:
+      ticker:
+        from: ticker
+    output:
+      price_usd:
+        path: price_usd
+errors:
+  message_path: error

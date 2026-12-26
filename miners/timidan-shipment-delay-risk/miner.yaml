@@ -1,0 +1,50 @@
+version: '1'
+kind: miner
+slug: timidan-shipment-delay-risk
+protocol: generic
+name: Checkpoint delivery risk
+description: Compare the remaining delivery time with five or more supplied transit
+  durations on the same lane and service from the same checkpoint.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /shipment-delay-risk
+  external_path: /s2p2/miners/shipment-delay-risk
+  method: POST
+  description: Compare the remaining delivery time with five or more supplied transit
+    durations on the same lane and service from the same checkpoint.
+  intents:
+  - SHIPMENT_DELAY_RISK_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: shipment
+        type: string
+        description: Shipment, route or tracking number
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: risk_level
+  supported_intents:
+  - SHIPMENT_DELAY_RISK_GENERAL
+intent_mapping:
+  SHIPMENT_DELAY_RISK_GENERAL:
+    endpoint: /shipment-delay-risk
+    input:
+      shipment:
+        from: shipment
+        how: Preserve the supplied text exactly. Compare the remaining delivery time
+          with five or more supplied transit durations on the same lane and service
+          from the same checkpoint.
+    output:
+      risk_level:
+        path: risk_level
+      delay_probability:
+        path: delay_probability
+      factors:
+        path: factors
+      summary:
+        path: summary
+errors:
+  message_path: error

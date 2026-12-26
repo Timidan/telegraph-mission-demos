@@ -1,0 +1,75 @@
+{
+  "registration_id": 6507,
+  "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+  "started_utc": "2026-12-26T03:18:31.454925+00:00",
+  "method": "POST",
+  "path": "/regulatory-filing-monitor",
+  "scored_field": "filing_count",
+  "example": {
+    "request": {
+      "entity": "BAC 10-Q",
+      "period": "Q1 FY 2025"
+    },
+    "status": 200,
+    "seconds": 3.785,
+    "response": {
+      "entity": "BANK OF AMERICA CORP /DE/",
+      "filing_count": 1,
+      "filings": [
+        "2025-04-30 | Form 10-Q | report 2025-03-31 | accepted 2025-04-30T20:47:51.000Z | 0000070858-25-000200"
+      ],
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085825000200/0000070858-25-000200-index.htm"
+      ]
+    },
+    "started_utc": "2026-12-26T03:18:31.454925+00:00"
+  },
+  "second_example": {
+    "request": {
+      "entity": "Tesla, Inc. 10-K",
+      "period": "2025"
+    },
+    "status": 200,
+    "seconds": 0.79,
+    "response": {
+      "entity": "Tesla, Inc.",
+      "filing_count": 1,
+      "filings": [
+        "2025-01-30 | Form 10-K | report 2024-12-31 | accepted 2025-01-30T01:42:33.000Z | 0001628280-25-003063"
+      ],
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/0001628280-25-003063-index.htm"
+      ]
+    },
+    "started_utc": "2026-12-26T03:20:00.449749+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.443,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "entity": "Adobe Inc. (NASDAQ: ADBE) Form 10-Q",
+        "period": "FY2023 Q3"
+      },
+      "status": 200,
+      "seconds": 0.64,
+      "response": {
+        "entity": "ADOBE INC.",
+        "filing_count": 1,
+        "filings": [
+          "2023-09-27 | Form 10-Q | report 2023-09-01 | accepted 2023-09-27T20:05:22.000Z | 0000796343-23-000205"
+        ],
+        "urls": [
+          "https://www.sec.gov/Archives/edgar/data/796343/000079634323000205/0000796343-23-000205-index.htm"
+        ]
+      },
+      "started_utc": "2026-12-20T17:42:25.333695+00:00"
+    }
+  }
+}

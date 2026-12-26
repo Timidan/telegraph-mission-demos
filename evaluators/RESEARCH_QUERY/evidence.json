@@ -1,0 +1,74 @@
+{
+  "family": "RESEARCH_QUERY",
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "field": "brief",
+  "version": "RESEARCH_QUERY v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1899,
+  "stage": "rejected",
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1899",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x7fa1e4103a7308b169bac16ab8502f8080125bdab3f65c5b9b7892b1fd87b9e3",
+  "decision": "On the network’s matched sample the adapter got 28/30 correct against 27/30 for incumbent #1478. Promotion required a two-pair lead. This version led by one.",
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/RESEARCH_QUERY.safetensors",
+  "bytes": 3162928,
+  "sha256": "f62483ab772843b52b63a793b2def12e5deb2582f78a3b2000379e5cbf1a632c",
+  "keccak256": "c510c06862688d4ed5612e449438eeab1a661d4ee3d3cd645ece164a250c4c4c",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/RESEARCH_QUERY/runnable",
+  "probe": {
+    "date_utc": "2026-12-22",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "c510c06862688d4ed5612e449438eeab1a661d4ee3d3cd645ece164a250c4c4c",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "c510c06862688d4ed5612e449438eeab1a661d4ee3d3cd645ece164a250c4c4c",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3219426126
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 208,
+    "foundation_correct": 172,
+    "adapter_correct": 196
+  },
+  "public_illustration": {
+    "prompt": "What percentage of the original cohort finished both visits?",
+    "reference": "The report enrolled 250 participants. Of these, 200 attended visit one and 160 attended both visits. The report calculates completion against everyone enrolled.",
+    "chosen": "64% of the original cohort finished both visits.",
+    "rejected": "80% of the original cohort finished both visits."
+  },
+  "field_role": "processed",
+  "format_version": 3,
+  "schema_url": "https://devnode.telegraphprotocol.com/engine/v1/intents/RESEARCH_QUERY_GENERAL",
+  "replay_sample_sha256": "0ebea208e778d1bb851dafe43aff086592f1fec17d0320de25b146e987e7a3ff"
+}

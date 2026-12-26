@@ -1,0 +1,58 @@
+version: '1'
+kind: miner
+slug: timidan-currency-exchange-convert
+protocol: generic
+name: Daily currency conversion
+description: Convert a positive amount using daily ECB rates and Frankfurter for additional
+  reference currencies.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /currency-exchange-convert
+  external_path: /s2p2/miners/currency-exchange-convert
+  method: POST
+  description: Convert a positive amount using daily ECB rates and Frankfurter for
+    additional reference currencies.
+  intents:
+  - CURRENCY_EXCHANGE_CONVERT
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: from_currency
+        type: string
+        description: Currency code to convert from, e.g. USD
+        intents:
+        - '*'
+      - name: to_currency
+        type: string
+        description: Currency code to convert into, e.g. EUR
+        intents:
+        - '*'
+      optional:
+      - name: amount
+        type: number
+        description: Amount to convert, in the source currency
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: converted_amount
+  supported_intents:
+  - CURRENCY_EXCHANGE_CONVERT
+intent_mapping:
+  CURRENCY_EXCHANGE_CONVERT:
+    endpoint: /currency-exchange-convert
+    input:
+      from_currency:
+        from: from_currency
+      to_currency:
+        from: to_currency
+      amount:
+        from: amount
+        how: Use the stated source amount as a number. Omit only when no quantity
+          is given.
+    output:
+      converted_amount:
+        path: converted_amount
+errors:
+  message_path: error

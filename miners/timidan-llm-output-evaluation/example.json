@@ -1,0 +1,4 @@
+{
+  "task": "State the number of deliveries for each depot and cite its source. [1] East Depot completed 125 deliveries. [2] West Depot completed 78 deliveries.",
+  "output": "East Depot completed 125 deliveries [1]. West Depot completed 78 deliveries [2]."
+}

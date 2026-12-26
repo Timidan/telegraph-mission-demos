@@ -1,0 +1,41 @@
+version: '1'
+kind: miner
+slug: timidan-crypto-price-usd
+protocol: generic
+name: Coinbase USD trade
+description: Read a recent USD trade price for a supported Coinbase Exchange spot
+  symbol.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /crypto-price-usd
+  external_path: /s2p2/miners/crypto-price-usd
+  method: POST
+  description: Read a recent USD trade price for a supported Coinbase Exchange spot
+    symbol.
+  intents:
+  - CRYPTO_PRICE_USD
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: symbol
+        type: string
+        description: Asset symbol, e.g. BTC
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: price_usd
+  supported_intents:
+  - CRYPTO_PRICE_USD
+intent_mapping:
+  CRYPTO_PRICE_USD:
+    endpoint: /crypto-price-usd
+    input:
+      symbol:
+        from: symbol
+    output:
+      price_usd:
+        path: price_usd
+errors:
+  message_path: error

@@ -1,0 +1,48 @@
+version: '1'
+kind: miner
+slug: timidan-code-review
+protocol: generic
+name: Python correctness review
+description: Review short inline Python snippets for syntax, mutable defaults, duplicate
+  keys, fallback values and literal comparisons without executing code.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /code-review
+  external_path: /s2p2/miners/code-review
+  method: POST
+  description: Review short inline Python snippets for syntax, mutable defaults, duplicate
+    keys, fallback values and literal comparisons without executing code.
+  intents:
+  - CODE_REVIEW_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: code
+        type: string
+        description: The code to review, or a link to the change
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: verdict
+  supported_intents:
+  - CODE_REVIEW_GENERAL
+intent_mapping:
+  CODE_REVIEW_GENERAL:
+    endpoint: /code-review
+    input:
+      code:
+        from: code
+        how: Preserve the supplied text exactly. Review short inline Python snippets
+          for syntax, mutable defaults, duplicate keys, fallback values and literal
+          comparisons without executing code.
+    output:
+      verdict:
+        path: verdict
+      findings:
+        path: findings
+      summary:
+        path: summary
+errors:
+  message_path: error

@@ -1,0 +1,72 @@
+{
+  "family": "IP_GEOLOCATION",
+  "intent": "IP_GEOLOCATION_GENERAL",
+  "field": "latitude",
+  "version": "IP_GEOLOCATION v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1883,
+  "stage": "canonical",
+  "rank": 1,
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1883",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x6d20a2daa5a02429fb091b9abb975e0c664eff188d7887d4969726aeb998da8c",
+  "decision": "The node recorded 27/28 for this adapter and 25/28 for incumbent #1501.",
+  "epoch": 245,
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/IP_GEOLOCATION.safetensors",
+  "bytes": 3162928,
+  "sha256": "6e6dc7c1c59d1477c99f6ebb297fce35527a61eb0a64e5cdbd196fc6dd6114e9",
+  "keccak256": "5aa4056269b2b45b081d7f1aae51ae1facfa52e463c80a142a937b19f3dc2ab8",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/IP_GEOLOCATION/runnable",
+  "probe": {
+    "date_utc": "2026-12-21",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "5aa4056269b2b45b081d7f1aae51ae1facfa52e463c80a142a937b19f3dc2ab8",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "5aa4056269b2b45b081d7f1aae51ae1facfa52e463c80a142a937b19f3dc2ab8",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3215079542
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 208,
+    "foundation_correct": 105,
+    "adapter_correct": 199
+  },
+  "public_illustration": {
+    "prompt": "Which signed latitude belongs to 192.0.2.71 in the June directory?",
+    "reference": "This fictional directory lists 192.0.2.71 at 28.6 degrees south and 13.2 degrees east. Its May record is obsolete.",
+    "chosen": "-28.6",
+    "rejected": "28.6"
+  }
+}

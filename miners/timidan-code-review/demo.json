@@ -1,0 +1,72 @@
+{
+  "registration_id": 6712,
+  "intent": "CODE_REVIEW_GENERAL",
+  "started_utc": "2026-12-26T03:18:48.525031+00:00",
+  "method": "POST",
+  "path": "/code-review",
+  "scored_field": "verdict",
+  "example": {
+    "request": {
+      "code": "def labels():\n    return {'active': 'Active', 'active': 'Archived'}"
+    },
+    "status": 200,
+    "seconds": 0.475,
+    "response": {
+      "verdict": "Request changes",
+      "findings": [
+        "Line 2: duplicate key 'active' overwrites the value from line 2."
+      ],
+      "summary": "Checked dictionary keys and fallbacks, mutable defaults and literal identity comparisons."
+    },
+    "started_utc": "2026-12-26T03:18:48.525031+00:00"
+  },
+  "second_example": {
+    "request": {
+      "code": "def append_item(x, items=[]):\n    items.append(x)\n    return items"
+    },
+    "status": 200,
+    "seconds": 0.445,
+    "response": {
+      "verdict": "Request changes",
+      "findings": [
+        "Line 1: append_item shares a mutable default across calls. Use None and initialize it inside."
+      ],
+      "summary": "Checked dictionary keys and fallbacks, mutable defaults and literal identity comparisons."
+    },
+    "started_utc": "2026-12-26T03:20:14.346967+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.48,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "code": "def twice(n):\n    return n * 2"
+      },
+      "status": 200,
+      "seconds": 0.54,
+      "response": {
+        "verdict": "Comment",
+        "findings": [],
+        "summary": "Checked dictionary keys and fallbacks, mutable defaults and literal identity comparisons."
+      },
+      "started_utc": "2026-12-21T03:04:59.325023+00:00"
+    },
+    "refusal": {
+      "request": {
+        "code": "Please review my project"
+      },
+      "status": 422,
+      "seconds": 0.52,
+      "response": {
+        "error": "Supply a short Python function, class or assignment"
+      },
+      "started_utc": "2026-12-21T03:04:59.325023+00:00"
+    }
+  }
+}

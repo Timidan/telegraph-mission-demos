@@ -1,0 +1,4 @@
+{
+  "invoice": "INV-3064 USD 843.19",
+  "ledger": "invoice,currency,amount,status\nINV-3064,USD,843.18,posted"
+}

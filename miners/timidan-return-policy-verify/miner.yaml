@@ -1,0 +1,49 @@
+version: '1'
+kind: miner
+slug: timidan-return-policy-verify
+protocol: generic
+name: US store return window
+description: Check the merchant's standard US returns page for Apple Store or IKEA.
+  Specify opened or unopened for IKEA.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /return-policy-verify
+  external_path: /s2p2/miners/return-policy-verify
+  method: POST
+  description: Check the merchant's standard US returns page for Apple Store or IKEA.
+    Specify opened or unopened for IKEA.
+  intents:
+  - RETURN_POLICY_VERIFY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: retailer
+        type: string
+        description: Retailer
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: return_window_days
+  supported_intents:
+  - RETURN_POLICY_VERIFY_GENERAL
+intent_mapping:
+  RETURN_POLICY_VERIFY_GENERAL:
+    endpoint: /return-policy-verify
+    input:
+      retailer:
+        from: retailer
+    output:
+      retailer:
+        path: retailer
+      return_window_days:
+        path: return_window_days
+      conditions:
+        path: conditions
+      verified:
+        path: verified
+      sources:
+        path: sources
+errors:
+  message_path: error

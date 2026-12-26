@@ -1,0 +1,50 @@
+version: '1'
+kind: miner
+slug: timidan-regression-verify
+protocol: generic
+name: CI regression comparison
+description: Compare paired CI test outcomes or complete pass and fail counts for
+  an unchanged test set, declining comparisons that cannot distinguish new failures.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /regression-verify
+  external_path: /s2p2/miners/regression-verify
+  method: POST
+  description: Compare paired CI test outcomes or complete pass and fail counts for
+    an unchanged test set, declining comparisons that cannot distinguish new failures.
+  intents:
+  - REGRESSION_VERIFY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: change
+        type: string
+        description: Keep the change identifier, test names and paired results for
+          the baseline and candidate runs. Include the supplied CI output.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: regression_found
+  supported_intents:
+  - REGRESSION_VERIFY_GENERAL
+intent_mapping:
+  REGRESSION_VERIFY_GENERAL:
+    endpoint: /regression-verify
+    input:
+      change:
+        from: change
+        how: Keep the change identifier, test names and both sets of supplied results
+          together.
+    output:
+      regression_found:
+        path: regression_found
+      verdict:
+        path: verdict
+      failing_tests:
+        path: failing_tests
+      summary:
+        path: summary
+errors:
+  message_path: error

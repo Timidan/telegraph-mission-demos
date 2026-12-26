@@ -1,0 +1,75 @@
+{
+  "registration_id": 6505,
+  "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+  "started_utc": "2026-12-26T03:30:57.978341+00:00",
+  "method": "POST",
+  "path": "/llm-output-evaluation",
+  "scored_field": "rating",
+  "example": {
+    "started_utc": "2026-12-26T03:30:57.978341+00:00",
+    "request": {
+      "task": "State the number of deliveries for each depot and cite its source. [1] East Depot completed 125 deliveries. [2] West Depot completed 78 deliveries.",
+      "output": "East Depot completed 125 deliveries [1]. West Depot completed 78 deliveries [2]."
+    },
+    "status": 200,
+    "seconds": 0.444,
+    "response": {
+      "rating": "Excellent",
+      "score": 10.0,
+      "strengths": [
+        "[1] supports “East Depot completed 125 deliveries”.",
+        "[2] supports “West Depot completed 78 deliveries”."
+      ],
+      "errors": []
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:30:58.422595+00:00",
+    "request": {
+      "task": "State the number of deliveries for each depot and cite its source. [1] East Depot completed 125 deliveries. [2] West Depot completed 78 deliveries.",
+      "output": "East Depot completed 125 deliveries [2]. West Depot completed 78 deliveries [1]."
+    },
+    "status": 200,
+    "seconds": 0.437,
+    "response": {
+      "rating": "Fails",
+      "score": 0.0,
+      "strengths": [],
+      "errors": [
+        "“East Depot completed 125 deliveries” matches [1] and was attributed to [2].",
+        "“West Depot completed 78 deliveries” matches [2] and was attributed to [1]."
+      ]
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:30:59.286851+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.423,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "started_utc": "2026-12-26T03:30:58.859346+00:00",
+      "request": {
+        "task": "State the number of deliveries for each depot and cite its source. [1] East Depot completed 125 deliveries. [2] West Depot completed 78 deliveries.",
+        "output": "East Depot completed 126 deliveries [1]. West Depot completed 78 deliveries [2]."
+      },
+      "status": 200,
+      "seconds": 0.427,
+      "response": {
+        "rating": "Poor",
+        "score": 5.0,
+        "strengths": [
+          "[2] supports “West Depot completed 78 deliveries”."
+        ],
+        "errors": [
+          "“East Depot completed 126 deliveries” differs from [1] “East Depot completed 125 deliveries”.",
+          "Missing requested fact [1] “East Depot completed 125 deliveries”."
+        ]
+      }
+    }
+  }
+}

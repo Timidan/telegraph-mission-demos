@@ -1,0 +1,94 @@
+version: '1'
+kind: miner
+slug: timidan-game-result
+protocol: generic
+name: Final match result
+description: Find a completed game by competition, teams and date. Returns home and away scores and
+  the winner for decisive games. Covers NHL, NBA, NFL including Super Bowls, Premier League, FA Cup,
+  UEFA Champions League, Europa League, Euro and FIFA World Cups.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /game-result
+  external_path: /s2p2/miners/game-result
+  method: POST
+  description: Find a completed game by competition, teams and date. Returns home and away scores
+    and the winner for decisive games. Covers NHL, NBA, NFL including Super Bowls, Premier League,
+    FA Cup, UEFA Champions League, Europa League, Euro and FIFA World Cups.
+  intents:
+  - GAME_RESULT_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: game
+        type: string
+        description: Give the competition and round, both teams and date, such as FA Cup Final, Chelsea
+          vs Liverpool, 2022-05-14.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: home_score
+  supported_intents:
+  - GAME_RESULT_GENERAL
+intent_mapping:
+  GAME_RESULT_GENERAL:
+    endpoint: /game-result
+    input:
+      game:
+        from: game
+        how: Keep the competition, stage or game number, both teams and date. For example, Super Bowl
+          LVII, Philadelphia Eagles vs Kansas City Chiefs, 2023-02-12. For NHL, put the visiting side
+          first and use at before the home team.
+    output:
+      winner:
+        path: winner
+      home_team:
+        path: home_team
+      away_team:
+        path: away_team
+      home_score:
+        path: home_score
+      away_score:
+        path: away_score
+      date:
+        path: date
+errors:
+  message_path: error
+input_schema:
+  type: object
+  required:
+  - game
+  properties:
+    game:
+      type: string
+      minLength: 1
+      description: Give the competition and round, both teams and date, such as FA Cup Final, Chelsea
+        vs Liverpool, 2022-05-14.
+output_schema:
+  type: object
+  required:
+  - home_team
+  - away_team
+  - home_score
+  - away_score
+  - date
+  properties:
+    winner:
+      type: string
+      description: Winning side, including penalties. Absent for a draw.
+    home_team:
+      type: string
+    away_team:
+      type: string
+    home_score:
+      type: integer
+      minimum: 0
+      maximum: 1000
+    away_score:
+      type: integer
+      minimum: 0
+      maximum: 1000
+    date:
+      type: string
+      format: date

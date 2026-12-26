@@ -1,0 +1,4 @@
+{
+  "service": "Checkout API, SLA 99.95%",
+  "period": "2026-11 UTC; down 2026-11-03T09:00Z to 2026-11-03T09:18Z; down 2026-11-03T09:12Z to 2026-11-03T09:30Z; exclude 2026-11-03T09:10Z to 2026-11-03T09:15Z"
+}

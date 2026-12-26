@@ -1,0 +1,62 @@
+{
+  "registration_id": 6510,
+  "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+  "started_utc": "2026-12-26T03:30:57.982265+00:00",
+  "method": "POST",
+  "path": "/telegraph-knowledge",
+  "scored_field": "knowledge_topic",
+  "example": {
+    "started_utc": "2026-12-26T03:30:57.982265+00:00",
+    "request": {
+      "question": "How many questions did miner 6500 pass?"
+    },
+    "status": 200,
+    "seconds": 1.372,
+    "response": {
+      "answer": "Miner 6500 is active. It answered 5 of 5 questions and passed 4 of 5 graded questions.",
+      "brief": "Miner 6500 answered 5 of 5 and passed 4 of 5 graded questions.",
+      "knowledge_topic": "telegraph",
+      "sources": [
+        "https://devnode.telegraphprotocol.com/api/miners/6500/validation"
+      ]
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:30:59.354757+00:00",
+    "request": {
+      "question": "How many questions did miner 6549 pass?"
+    },
+    "status": 200,
+    "seconds": 1.385,
+    "response": {
+      "answer": "Miner 6549 is active. It answered 3 of 3 questions and passed 2 of 3 graded questions.",
+      "brief": "Miner 6549 answered 3 of 3 and passed 2 of 3 graded questions.",
+      "knowledge_topic": "telegraph",
+      "sources": [
+        "https://devnode.telegraphprotocol.com/api/miners/6549/validation"
+      ]
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:31:01.167086+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.479,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "refusal": {
+      "started_utc": "2026-12-26T03:31:00.739742+00:00",
+      "request": {
+        "question": "How many questions did miner 6500 and miner 6549 pass?"
+      },
+      "status": 422,
+      "seconds": 0.427,
+      "response": {
+        "error": "Ask a documented protocol question or a supported reference lookup."
+      }
+    }
+  }
+}

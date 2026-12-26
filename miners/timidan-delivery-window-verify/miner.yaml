@@ -1,0 +1,57 @@
+version: '1'
+kind: miner
+slug: timidan-delivery-window-verify
+protocol: generic
+name: Delivery calendar
+description: Check a supplied delivery quote against its shipping lane. Count business
+  days from dated terms or return the quoted range.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /delivery-window-verify
+  external_path: /s2p2/miners/delivery-window-verify
+  method: POST
+  description: Check a supplied delivery quote against its shipping lane. Count business
+    days from dated terms or return the quoted range.
+  intents:
+  - DELIVERY_WINDOW_VERIFY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: carrier
+        type: string
+        description: Carrier and service level
+        intents:
+        - '*'
+      - name: route
+        type: string
+        description: Origin and destination
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: transit_days_max
+  supported_intents:
+  - DELIVERY_WINDOW_VERIFY_GENERAL
+intent_mapping:
+  DELIVERY_WINDOW_VERIFY_GENERAL:
+    endpoint: /delivery-window-verify
+    input:
+      carrier:
+        from: carrier
+      route:
+        from: route
+        how: Keep the origin, destination and all quoted time or calendar terms together.
+    output:
+      carrier:
+        path: carrier
+      transit_days_max:
+        path: transit_days_max
+      transit_days_min:
+        path: transit_days_min
+      route:
+        path: route
+      is_estimate:
+        path: is_estimate
+errors:
+  message_path: error

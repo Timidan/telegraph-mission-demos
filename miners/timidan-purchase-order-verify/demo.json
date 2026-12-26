@@ -1,0 +1,78 @@
+{
+  "registration_id": 6506,
+  "intent": "PURCHASE_ORDER_VERIFY_GENERAL",
+  "started_utc": "2026-12-26T03:18:30.295279+00:00",
+  "method": "POST",
+  "path": "/purchase-order-verify",
+  "scored_field": "verified",
+  "example": {
+    "request": {
+      "po_number": "PO-8253",
+      "vendor": "Cobalt Reed | ERP register: PO-8253 | Cobalt Ridge | approved | USD 990.00"
+    },
+    "status": 200,
+    "seconds": 0.54,
+    "response": {
+      "po_number": "PO-8253",
+      "vendor": "Cobalt Ridge",
+      "status": "approved",
+      "amount": 990.0,
+      "verified": false
+    },
+    "started_utc": "2026-12-26T03:18:30.295279+00:00"
+  },
+  "second_example": {
+    "request": {
+      "po_number": "PO-8112",
+      "vendor": "Linden Tools | ERP register: PO-8112 | Linden Tools | approved | USD 850.00"
+    },
+    "status": 200,
+    "seconds": 0.447,
+    "response": {
+      "po_number": "PO-8112",
+      "vendor": "Linden Tools",
+      "status": "approved",
+      "amount": 850.0,
+      "verified": true
+    },
+    "started_utc": "2026-12-26T03:20:11.329396+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.428,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "po_number": "PO-165",
+        "vendor": "Oak Spindle; Purchase order register: {\"po_number\":\"PO-165\",\"vendor\":\"Oak Spindle\",\"status\":\"issued\",\"amount\":\"2072.55\",\"currency\":\"EUR\"}"
+      },
+      "status": 200,
+      "seconds": 0.63,
+      "response": {
+        "po_number": "PO-165",
+        "vendor": "Oak Spindle",
+        "status": "issued",
+        "amount": 2072.55,
+        "verified": true
+      },
+      "started_utc": "2026-12-21T00:11:59.701195+00:00"
+    },
+    "refusal": {
+      "request": {
+        "po_number": "PO-7001",
+        "vendor": "Clayfield Supply, total EUR 72.50"
+      },
+      "status": 422,
+      "seconds": 0.54,
+      "response": {
+        "error": "Include one explicitly labeled purchase register or ERP record."
+      },
+      "started_utc": "2026-12-21T00:11:59.701195+00:00"
+    }
+  }
+}

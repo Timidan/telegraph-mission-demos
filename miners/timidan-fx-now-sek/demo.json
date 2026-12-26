@@ -1,0 +1,70 @@
+{
+  "registration_id": 6705,
+  "intent": "FX_NOW_SEK",
+  "started_utc": "2026-12-26T03:15:56.067350+00:00",
+  "method": "POST",
+  "path": "/fx-now-sek",
+  "scored_field": "rate",
+  "example": {
+    "request": {
+      "currency": "SEK"
+    },
+    "status": 200,
+    "seconds": 1.074,
+    "response": {
+      "rate": 10.490555
+    }
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.452,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "observations": [
+    {
+      "started_utc": "2026-12-22T04:44:55.657178+00:00",
+      "example_status": 200,
+      "seconds": 2.787,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T08:06:45.612758+00:00",
+      "example_status": 200,
+      "seconds": 3.74,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:04:11.174980+00:00",
+      "example_status": 200,
+      "seconds": 3.637,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:59:56.618459+00:00",
+      "example_status": 200,
+      "seconds": 2.635,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T10:51:54.569089+00:00",
+      "example_status": 200,
+      "seconds": 2.564,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T11:56:58.680460+00:00",
+      "example_status": 200,
+      "seconds": 4.045,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-26T03:15:56.067350+00:00",
+      "example_status": 200,
+      "seconds": 1.074,
+      "empty_status": 422
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "registration_id": 6548,
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "started_utc": "2026-12-26T03:18:34.808241+00:00",
+  "method": "POST",
+  "path": "/corporate-registry-lookup",
+  "scored_field": "active",
+  "example": {
+    "request": {
+      "company": "BG Energy Capital PLC",
+      "jurisdiction": "United Kingdom"
+    },
+    "status": 200,
+    "seconds": 0.695,
+    "response": {
+      "legal_name": "BG ENERGY CAPITAL PLC",
+      "registration_id": "S2M8QDKEE05NZN8JD460",
+      "active": true,
+      "jurisdiction": "GB",
+      "registered_address": "SHELL CENTRE, LONDON, GB-LND, SE1 7NA, GB"
+    },
+    "started_utc": "2026-12-26T03:18:34.808241+00:00"
+  },
+  "second_example": {
+    "request": {
+      "company": "LEI: HWUPKR0MPOU8FGXBT394",
+      "jurisdiction": "United States"
+    },
+    "status": 200,
+    "seconds": 1.438,
+    "response": {
+      "legal_name": "Apple Inc.",
+      "registration_id": "HWUPKR0MPOU8FGXBT394",
+      "active": true,
+      "jurisdiction": "US-CA",
+      "registered_address": "C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale, US-CA, 91203, US"
+    },
+    "started_utc": "2026-12-26T03:20:00.451533+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.436,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "company": "LEI: 213800BILVPKS6VSW474",
+        "jurisdiction": "United Kingdom"
+      },
+      "status": 200,
+      "seconds": 3.09,
+      "response": {
+        "legal_name": "SOJITZ UK PLC",
+        "registration_id": "213800BILVPKS6VSW474",
+        "active": false,
+        "jurisdiction": "GB",
+        "registered_address": "THE NORTHERN & SHELL BUILDING, 10 LOWER THAMES STREET, LONDON, EC3R 6EQ, GB"
+      },
+      "started_utc": "2026-12-20T21:05:42.247766+00:00"
+    },
+    "refusal": {
+      "request": {
+        "company": "LEI: S2M8QDKEE05NZN8JD460",
+        "jurisdiction": "Australia"
+      },
+      "status": 422,
+      "seconds": 3.01,
+      "response": {
+        "error": "Registry identifier or legal jurisdiction does not match."
+      },
+      "started_utc": "2026-12-20T21:05:42.247766+00:00"
+    }
+  }
+}

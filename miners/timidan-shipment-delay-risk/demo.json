@@ -1,0 +1,95 @@
+{
+  "registration_id": 6709,
+  "intent": "SHIPMENT_DELAY_RISK_GENERAL",
+  "started_utc": "2026-12-26T03:18:47.444732+00:00",
+  "method": "POST",
+  "path": "/shipment-delay-risk",
+  "scored_field": "risk_level",
+  "example": {
+    "request": {
+      "shipment": "Parcel RX17 has 4 hours left. The last five shipments on this lane and service took 2, 3, 4, 5 and 6 hours from the same depot to delivery."
+    },
+    "status": 200,
+    "seconds": 0.477,
+    "response": {
+      "risk_level": "moderate",
+      "delay_probability": 0.4,
+      "factors": [
+        "same lane as supplied",
+        "same service as supplied",
+        "depot"
+      ],
+      "comparable_count": 5,
+      "late_count": 2,
+      "summary": "2 of 5 comparable checkpoint durations exceeded the 4.000-hour checkpoint budget. This empirical late fraction uses the supplied history and risk bands starting at 0%, 25%, 50% and 75%.",
+      "reference": "RX17",
+      "basis": "Supplied remaining budget and completed durations from the same checkpoint"
+    },
+    "started_utc": "2026-12-26T03:18:47.444732+00:00"
+  },
+  "second_example": {
+    "request": {
+      "shipment": "Parcel BK42 has 6 hours left. The last five shipments on this lane and service took 3, 4, 5, 5 and 6 hours from the same depot to delivery."
+    },
+    "status": 200,
+    "seconds": 0.432,
+    "response": {
+      "risk_level": "low",
+      "delay_probability": 0.0,
+      "factors": [
+        "same lane as supplied",
+        "same service as supplied",
+        "depot"
+      ],
+      "comparable_count": 5,
+      "late_count": 0,
+      "summary": "0 of 5 comparable checkpoint durations exceeded the 6.000-hour checkpoint budget. This empirical late fraction uses the supplied history and risk bands starting at 0%, 25%, 50% and 75%.",
+      "reference": "BK42",
+      "basis": "Supplied remaining budget and completed durations from the same checkpoint"
+    },
+    "started_utc": "2026-12-26T03:20:14.266982+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.448,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "shipment": "Shipment X28 has 180 minutes remaining. Six comparable shipments on the same route and service took 2, 4, 5, 6, 7 and 8 hours from this hub to delivery."
+      },
+      "status": 200,
+      "seconds": 0.7,
+      "response": {
+        "risk_level": "severe",
+        "delay_probability": 0.833333,
+        "factors": [
+          "same lane as supplied",
+          "same service as supplied",
+          "hub"
+        ],
+        "comparable_count": 6,
+        "late_count": 5,
+        "summary": "5 of 6 comparable checkpoint durations exceeded the 3.000-hour checkpoint budget. This empirical late fraction uses the supplied history and risk bands starting at 0%, 25%, 50% and 75%.",
+        "reference": "X28",
+        "basis": "Supplied remaining budget and completed durations from the same checkpoint"
+      },
+      "started_utc": "2026-12-21T03:04:53.710034+00:00"
+    },
+    "refusal": {
+      "request": {
+        "shipment": "Shipment X28 has 180 minutes remaining."
+      },
+      "status": 422,
+      "seconds": 0.7,
+      "response": {
+        "error": "Supply one remaining budget and one completed transit series."
+      },
+      "started_utc": "2026-12-21T03:04:53.710034+00:00"
+    }
+  }
+}

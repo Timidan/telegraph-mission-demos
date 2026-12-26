@@ -1,0 +1,42 @@
+version: '1'
+kind: miner
+slug: timidan-b2b-identity-enrichment
+protocol: generic
+name: Dated company headcount
+description: Look up a company's dated employee count and industry from public filings and company records. Give a name, domain or US exchange and ticker.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /b2b-identity-enrichment
+  external_path: /s2p2/miners/b2b-identity-enrichment
+  method: POST
+  description: Look up a company's dated employee count and industry from public filings and company records. Give a name, domain or US exchange and ticker.
+  intents:
+  - B2B_IDENTITY_ENRICHMENT_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: company
+        type: string
+        description: The company name, legal name, alias, official website domain
+          or homepage. Keep the company identifier intact.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: employee_count
+  supported_intents:
+  - B2B_IDENTITY_ENRICHMENT_GENERAL
+intent_mapping:
+  B2B_IDENTITY_ENRICHMENT_GENERAL:
+    endpoint: /b2b-identity-enrichment
+    input:
+      company:
+        from: company
+    output:
+      employee_count:
+        path: employee_count
+      industry:
+        path: industry
+errors:
+  message_path: error

@@ -1,0 +1,42 @@
+version: '1'
+kind: miner
+slug: timidan-fx-now-sek
+protocol: generic
+name: USD to SEK spot rate
+description: Report Swedish kronor per US dollar from Coinbase spot quotes after checking
+  the reciprocal rate.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /fx-now-sek
+  external_path: /s2p2/miners/fx-now-sek
+  method: POST
+  description: Report Swedish kronor per US dollar from Coinbase spot quotes after
+    checking the reciprocal rate.
+  intents:
+  - FX_NOW_SEK
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: currency
+        type: string
+        description: 'Currency code, quoted per US dollar: how many of it one US dollar
+          buys, e.g. EUR'
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: rate
+  supported_intents:
+  - FX_NOW_SEK
+intent_mapping:
+  FX_NOW_SEK:
+    endpoint: /fx-now-sek
+    input:
+      currency:
+        from: currency
+    output:
+      rate:
+        path: rate
+errors:
+  message_path: error

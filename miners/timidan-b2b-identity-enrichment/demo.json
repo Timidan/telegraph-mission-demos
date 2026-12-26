@@ -1,0 +1,83 @@
+{
+  "registration_id": 6501,
+  "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+  "started_utc": "2026-12-26T03:18:28.827577+00:00",
+  "method": "POST",
+  "path": "/b2b-identity-enrichment",
+  "scored_field": "employee_count",
+  "example": {
+    "request": {
+      "company": "Salesforce"
+    },
+    "status": 200,
+    "seconds": 3.752,
+    "response": {
+      "company": "Salesforce",
+      "employee_count": 83334,
+      "industry": "intelligent agent, email marketing, software as a service, enterprise software, automation, cloud computing, analytics, customer relationship management, software industry",
+      "employee_count_as_of": "2026-01-31",
+      "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+      "identity_source": "https://www.wikidata.org/wiki/Q941127",
+      "domain": "salesforce.com",
+      "headquarters": "Salesforce Tower, San Francisco"
+    },
+    "started_utc": "2026-12-26T03:18:28.827577+00:00"
+  },
+  "second_example": {
+    "request": {
+      "company": "Microsoft Corporation"
+    },
+    "status": 200,
+    "seconds": 6.833,
+    "response": {
+      "company": "Microsoft Corporation",
+      "employee_count": 223000,
+      "industry": "technology industry, software development, consumer electronics industry, software industry",
+      "employee_count_as_of": "2026",
+      "source": "https://en.wikipedia.org/w/index.php?oldid=1392726581",
+      "identity_source": "https://www.wikidata.org/wiki/Q2283",
+      "domain": "microsoft.com",
+      "headquarters": "Redmond"
+    },
+    "started_utc": "2026-12-26T03:20:00.447694+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.448,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "company": "docusign.com"
+      },
+      "status": 200,
+      "seconds": 10.84,
+      "response": {
+        "company": "Docusign, Inc.",
+        "employee_count": 7044,
+        "industry": "business software industry",
+        "employee_count_as_of": "2026-01-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+        "identity_source": "https://www.wikidata.org/wiki/Q5287613",
+        "domain": "docusign.com",
+        "headquarters": "San Francisco"
+      },
+      "started_utc": "2026-12-21T00:29:21.346346+00:00"
+    },
+    "refusal": {
+      "request": {
+        "company": "Snowflake Inc. (NASDAQ: SNOW)"
+      },
+      "status": 422,
+      "seconds": 3.35,
+      "response": {
+        "error": "The issuer's filing record does not confirm this exchange and ticker."
+      },
+      "started_utc": "2026-12-21T00:29:21.346346+00:00"
+    }
+  }
+}

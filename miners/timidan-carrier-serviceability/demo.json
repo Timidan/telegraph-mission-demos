@@ -1,0 +1,87 @@
+{
+  "registration_id": 6667,
+  "intent": "CARRIER_SERVICEABILITY_GENERAL",
+  "started_utc": "2026-12-26T03:31:00.175428+00:00",
+  "method": "POST",
+  "path": "/carrier-serviceability",
+  "scored_field": "serviceable",
+  "example": {
+    "started_utc": "2026-12-26T03:31:00.175428+00:00",
+    "request": {
+      "carrier": "Royal Mail Special Delivery Guaranteed by 9am",
+      "area": "AB10 1AB"
+    },
+    "status": 200,
+    "seconds": 0.731,
+    "response": {
+      "carrier": "Royal Mail Special Delivery Guaranteed by 9am",
+      "area": "AB10 1AB",
+      "serviceable": false,
+      "services": [],
+      "coverage_scope": "Royal Mail Special Delivery Guaranteed by 9am district coverage, subject to ordinary acceptance and posting cutoffs",
+      "sources": [
+        "https://www.royalmail.com/sending/uk/special-delivery-guaranteed-9am",
+        "https://api.postcodes.io/postcodes/AB101AB"
+      ],
+      "service_rules_checked": "2026-12-19",
+      "attribution": [
+        "Contains Ordnance Survey data © Crown copyright and database right 2025.",
+        "Contains Royal Mail data © Royal Mail copyright and database right 2025.",
+        "Contains National Statistics data © Crown copyright and database right 2025.",
+        "Contains NRS data © Crown copyright and database right 2025."
+      ]
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:31:00.906626+00:00",
+    "request": {
+      "carrier": "Royal Mail Special Delivery Guaranteed by 9am",
+      "area": "EC1A 1BB"
+    },
+    "status": 200,
+    "seconds": 0.693,
+    "response": {
+      "carrier": "Royal Mail Special Delivery Guaranteed by 9am",
+      "area": "EC1A 1BB",
+      "serviceable": true,
+      "services": [
+        "Royal Mail Special Delivery Guaranteed by 9am"
+      ],
+      "coverage_scope": "Royal Mail Special Delivery Guaranteed by 9am district coverage, subject to ordinary acceptance and posting cutoffs",
+      "sources": [
+        "https://www.royalmail.com/sending/uk/special-delivery-guaranteed-9am",
+        "https://api.postcodes.io/postcodes/EC1A1BB"
+      ],
+      "service_rules_checked": "2026-12-19",
+      "attribution": [
+        "Contains Ordnance Survey data © Crown copyright and database right 2025.",
+        "Contains Royal Mail data © Royal Mail copyright and database right 2025.",
+        "Contains National Statistics data © Crown copyright and database right 2025.",
+        "Contains NRS data © Crown copyright and database right 2025."
+      ]
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:31:02.059031+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.431,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "refusal": {
+      "started_utc": "2026-12-26T03:31:01.599651+00:00",
+      "request": {
+        "carrier": "Royal Mail Special Delivery Guaranteed by 9am",
+        "area": "SW1A 1AA"
+      },
+      "status": 422,
+      "seconds": 0.459,
+      "response": {
+        "error": "Outside the checked 9am districts. No deadline inferred."
+      }
+    }
+  }
+}

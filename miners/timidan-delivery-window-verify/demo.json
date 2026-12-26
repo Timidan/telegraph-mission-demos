@@ -1,0 +1,66 @@
+{
+  "registration_id": 6649,
+  "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+  "started_utc": "2026-12-26T03:18:36.379413+00:00",
+  "method": "POST",
+  "path": "/delivery-window-verify",
+  "scored_field": "transit_days_max",
+  "example": {
+    "request": {
+      "carrier": "Orchid Express",
+      "route": "Ikeja to Ibadan; dispatched 2026-12-18; estimated delivery 2026-12-21 to 2026-12-23; Mon-Fri; holidays 2026-12-22"
+    },
+    "status": 200,
+    "seconds": 0.424,
+    "response": {
+      "carrier": "Orchid Express",
+      "route": "Ikeja to Ibadan",
+      "transit_days_min": 1,
+      "transit_days_max": 2,
+      "is_estimate": true
+    },
+    "started_utc": "2026-12-26T03:18:36.379413+00:00"
+  },
+  "second_example": {
+    "request": {
+      "carrier": "Daybreak Express",
+      "route": "Boston to Portland; dispatched 2026-11-25; estimated delivery 2026-11-27 to 2026-11-30; Mon-Fri; holidays 2026-11-26"
+    },
+    "status": 200,
+    "seconds": 0.48,
+    "response": {
+      "carrier": "Daybreak Express",
+      "route": "Boston to Portland",
+      "transit_days_min": 1,
+      "transit_days_max": 2,
+      "is_estimate": true
+    },
+    "started_utc": "2026-12-26T03:20:02.183945+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 1.456,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "carrier": "Maple Parcel Priority",
+        "route": "Ottawa to Halifax; guaranteed 3 to 5 business days"
+      },
+      "status": 200,
+      "seconds": 2.77,
+      "response": {
+        "carrier": "Maple Parcel Priority",
+        "route": "Ottawa to Halifax",
+        "transit_days_min": 3,
+        "transit_days_max": 5,
+        "is_estimate": false
+      },
+      "started_utc": "2026-12-20T17:42:00.926765+00:00"
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "registration_id": 6503,
+  "intent": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+  "started_utc": "2026-12-26T03:30:57.987054+00:00",
+  "method": "POST",
+  "path": "/event-outcome-resolution",
+  "scored_field": "outcome",
+  "example": {
+    "started_utc": "2026-12-26T03:30:57.987054+00:00",
+    "request": {
+      "event": "Did France win the 2022 World Cup final?"
+    },
+    "status": 200,
+    "seconds": 0.447,
+    "response": {
+      "event": "Did France win the 2022 World Cup final?",
+      "outcome": "no",
+      "resolved_yes": false,
+      "resolved_at": "2022-12-18",
+      "sources": [
+        "https://raw.githubusercontent.com/openfootball/worldcup.json/master/2022/worldcup.json"
+      ],
+      "competition": "World Cup 2022",
+      "teams": [
+        "Argentina",
+        "France"
+      ],
+      "scores": {
+        "regulation": [
+          2,
+          2
+        ],
+        "after_extra_time": [
+          3,
+          3
+        ],
+        "shootout": [
+          4,
+          2
+        ]
+      },
+      "attribution": "OpenFootball, CC0 1.0",
+      "basis": "Completed match including any extra time and shootout.",
+      "winner": "Argentina"
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:30:58.433733+00:00",
+    "request": {
+      "event": "Did Argentina beat France in the 2022 World Cup final?"
+    },
+    "status": 200,
+    "seconds": 0.417,
+    "response": {
+      "event": "Did Argentina beat France in the 2022 World Cup final?",
+      "outcome": "yes",
+      "resolved_yes": true,
+      "resolved_at": "2022-12-18",
+      "sources": [
+        "https://raw.githubusercontent.com/openfootball/worldcup.json/master/2022/worldcup.json"
+      ],
+      "competition": "World Cup 2022",
+      "teams": [
+        "Argentina",
+        "France"
+      ],
+      "scores": {
+        "regulation": [
+          2,
+          2
+        ],
+        "after_extra_time": [
+          3,
+          3
+        ],
+        "shootout": [
+          4,
+          2
+        ]
+      },
+      "attribution": "OpenFootball, CC0 1.0",
+      "basis": "Completed match including any extra time and shootout.",
+      "winner": "Argentina"
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:32:06.964248+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.459,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "started_utc": "2026-12-26T03:32:05.823762+00:00",
+      "request": {
+        "event": "Did Manchester City draw with Arsenal in the Premier League on 2024-03-31?"
+      },
+      "status": 200,
+      "seconds": 0.661,
+      "response": {
+        "event": "Did Manchester City draw with Arsenal in the Premier League on 2024-03-31?",
+        "outcome": "yes",
+        "resolved_yes": true,
+        "resolved_at": "2024-03-31",
+        "sources": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2023-24/en.1.json"
+        ],
+        "competition": "English Premier League 2023/24",
+        "teams": [
+          "Manchester City FC",
+          "Arsenal FC"
+        ],
+        "scores": {
+          "regulation": [
+            0,
+            0
+          ]
+        },
+        "attribution": "OpenFootball, CC0 1.0",
+        "basis": "Completed match including any extra time and shootout."
+      }
+    },
+    "alternate2": {
+      "started_utc": "2026-12-26T03:32:06.485272+00:00",
+      "request": {
+        "event": "Did Arsenal beat Manchester City in the Premier League on 2024-03-31?"
+      },
+      "status": 200,
+      "seconds": 0.479,
+      "response": {
+        "event": "Did Arsenal beat Manchester City in the Premier League on 2024-03-31?",
+        "outcome": "no",
+        "resolved_yes": false,
+        "resolved_at": "2024-03-31",
+        "sources": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2023-24/en.1.json"
+        ],
+        "competition": "English Premier League 2023/24",
+        "teams": [
+          "Manchester City FC",
+          "Arsenal FC"
+        ],
+        "scores": {
+          "regulation": [
+            0,
+            0
+          ]
+        },
+        "attribution": "OpenFootball, CC0 1.0",
+        "basis": "Completed match including any extra time and shootout."
+      }
+    },
+    "refusal": {
+      "started_utc": "2026-12-26T03:30:58.851217+00:00",
+      "request": {
+        "event": "Did Argentina win the 2021 World Cup final?"
+      },
+      "status": 422,
+      "seconds": 0.424,
+      "response": {
+        "error": "Use an archived men's World Cup from 2002 to 2026."
+      }
+    }
+  }
+}

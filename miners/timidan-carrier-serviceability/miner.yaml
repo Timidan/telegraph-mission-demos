@@ -1,0 +1,54 @@
+version: '1'
+kind: miner
+slug: timidan-carrier-serviceability
+protocol: generic
+name: UK and US carrier coverage
+description: Check supported residential carrier coverage by Great Britain postcode
+  or US ZIP code. Specify the carrier and service. Coverage applies to the area.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /carrier-serviceability
+  external_path: /s2p2/miners/carrier-serviceability
+  method: POST
+  description: Check supported residential carrier coverage by Great Britain postcode
+    or US ZIP code. Specify the carrier and service. Coverage applies to the area.
+  intents:
+  - CARRIER_SERVICEABILITY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: carrier
+        type: string
+        description: The carrier
+        intents:
+        - '*'
+      - name: area
+        type: string
+        description: Address or postal code to check
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: serviceable
+  supported_intents:
+  - CARRIER_SERVICEABILITY_GENERAL
+intent_mapping:
+  CARRIER_SERVICEABILITY_GENERAL:
+    endpoint: /carrier-serviceability
+    input:
+      carrier:
+        from: carrier
+      area:
+        from: area
+    output:
+      carrier:
+        path: carrier
+      area:
+        path: area
+      serviceable:
+        path: serviceable
+      services:
+        path: services
+errors:
+  message_path: error

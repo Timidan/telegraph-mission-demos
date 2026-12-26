@@ -1,0 +1,50 @@
+version: '1'
+kind: miner
+slug: timidan-research-synthesis
+protocol: generic
+name: Quantitative source comparison
+description: Synthesize the named counts or changes supplied in a research question.
+  Pool outcome counts only for explicitly disjoint cohorts.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /research-synthesis
+  external_path: /s2p2/miners/research-synthesis
+  method: POST
+  description: Synthesize the named counts or changes supplied in a research question.
+    Pool outcome counts only for explicitly disjoint cohorts.
+  intents:
+  - RESEARCH_SYNTHESIS_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: question
+        type: string
+        description: Topic or question to synthesise across sources
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: brief
+  supported_intents:
+  - RESEARCH_SYNTHESIS_GENERAL
+intent_mapping:
+  RESEARCH_SYNTHESIS_GENERAL:
+    endpoint: /research-synthesis
+    input:
+      question:
+        from: question
+        how: Preserve the supplied text exactly. Synthesize the named counts or changes
+          supplied in a research question. Pool outcome counts only for explicitly
+          disjoint cohorts.
+    output:
+      brief:
+        path: brief
+      answer:
+        path: answer
+      sources:
+        path: sources
+      source_count:
+        path: source_count
+errors:
+  message_path: error

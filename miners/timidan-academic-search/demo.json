@@ -1,0 +1,84 @@
+{
+  "registration_id": 6500,
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "started_utc": "2026-12-26T03:15:53.532121+00:00",
+  "method": "POST",
+  "path": "/academic-search",
+  "scored_field": "brief",
+  "example": {
+    "request": {
+      "query": "Find 3 papers on hospital appointment reminders published since 2021"
+    },
+    "status": 200,
+    "seconds": 1.352,
+    "response": {
+      "answer": "Europe PMC found 51 PubMed journal articles with DOIs for “hospital appointment reminders” (2021-01-01 to 2026-12-26). Showing 3 ranked by title matches, then index relevance.\n1. Evaluating the impact of social media reminders on outpatient appointment attendance among diabetes patients using continuous glucose monitors: a retrospective study. (Proc (Bayl Univ Med Cent), 2025-10-07). PMID 41510513 · https://doi.org/10.1080/08998280.2025.2563478\n2. Efficient patient care in the digital age: impact of online appointment scheduling in a medical practice and a university hospital on the \"no-show\"-rate. (Front Digit Health, 2025-05-02). PMID 40385311 · https://doi.org/10.3389/fdgth.2025.1567397\n3. Mobile Phone Usage and Willingness to Use Mobile Phones to Support Medication Adherence and Receive Text Message Appointment Reminders in Older Outpatients With Type 2 Diabetes. (J Diabetes Sci Technol, 2025-01-31). PMID 39891355 · https://doi.org/10.1177/19322968241306438",
+      "paper_titles": [
+        "Evaluating the impact of social media reminders on outpatient appointment attendance among diabetes patients using continuous glucose monitors: a retrospective study.",
+        "Efficient patient care in the digital age: impact of online appointment scheduling in a medical practice and a university hospital on the \"no-show\"-rate.",
+        "Mobile Phone Usage and Willingness to Use Mobile Phones to Support Medication Adherence and Receive Text Message Appointment Reminders in Older Outpatients With Type 2 Diabetes."
+      ],
+      "dois": [
+        "10.1080/08998280.2025.2563478",
+        "10.3389/fdgth.2025.1567397",
+        "10.1177/19322968241306438"
+      ],
+      "total_matches": 51,
+      "brief": "Europe PMC found 51 articles on hospital appointment reminders.",
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+HAS_DOI%3AY+AND+PUB_TYPE%3A%22Journal+Article%22+AND+FIRST_PDATE%3A%5B2021-01-01+TO+2026-12-26%5D+AND+TITLE_ABS%3A%22hospital%22+AND+TITLE_ABS%3A%22appointment%22+AND+TITLE_ABS%3A%22reminders%22+NOT+PUB_TYPE%3A%22Retracted+Publication%22&format=json&resultType=lite&pageSize=30",
+      "as_of": "2026-12-26"
+    }
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.456,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "observations": [
+    {
+      "started_utc": "2026-12-22T04:44:50.923355+00:00",
+      "example_status": 200,
+      "seconds": 4.435,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T08:06:41.616831+00:00",
+      "example_status": 200,
+      "seconds": 2.27,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:04:05.763542+00:00",
+      "example_status": 200,
+      "seconds": 4.494,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:59:49.846132+00:00",
+      "example_status": 200,
+      "seconds": 5.001,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T10:51:50.449362+00:00",
+      "example_status": 200,
+      "seconds": 2.536,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T11:56:54.908564+00:00",
+      "example_status": 200,
+      "seconds": 1.642,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-26T03:15:53.532121+00:00",
+      "example_status": 200,
+      "seconds": 1.352,
+      "empty_status": 422
+    }
+  ]
+}

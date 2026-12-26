@@ -1,0 +1,49 @@
+version: '1'
+kind: miner
+slug: timidan-regulatory-filing-monitor
+protocol: generic
+name: SEC filing monitor
+description: Check SEC filings by company, CIK or ticker. Match form, exchange and
+  filing date or a completed fiscal quarter against EDGAR.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /regulatory-filing-monitor
+  external_path: /s2p2/miners/regulatory-filing-monitor
+  method: POST
+  description: Check SEC filings by company, CIK or ticker. Match form, exchange and
+    filing date or a completed fiscal quarter against EDGAR.
+  intents:
+  - REGULATORY_FILING_MONITOR_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: entity
+        type: string
+        description: Issuer name, ticker or SEC CIK with an optional form, for example
+          Tesla Inc 10-K or AAPL.
+        intents:
+        - '*'
+      - name: period
+        type: string
+        description: Filing date period such as 2025, Q1 2026, YTD or last 12 months.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: filing_count
+  supported_intents:
+  - REGULATORY_FILING_MONITOR_GENERAL
+intent_mapping:
+  REGULATORY_FILING_MONITOR_GENERAL:
+    endpoint: /regulatory-filing-monitor
+    input:
+      entity:
+        from: entity
+      period:
+        from: period
+    output:
+      filing_count:
+        path: filing_count
+errors:
+  message_path: error

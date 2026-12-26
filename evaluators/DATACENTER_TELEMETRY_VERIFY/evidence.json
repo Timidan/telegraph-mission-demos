@@ -1,0 +1,72 @@
+{
+  "family": "DATACENTER_TELEMETRY_VERIFY",
+  "intent": "DATACENTER_TELEMETRY_VERIFY_GENERAL",
+  "field": "power_kw",
+  "version": "DATACENTER_TELEMETRY_VERIFY v2",
+  "network": "Ethereum Sepolia",
+  "registration": 1898,
+  "stage": "canonical",
+  "rank": 1,
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1898",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0xc96f03da18491dd2cc4e5413a9c486c9f0ba43bdbaf8896166d378df15b54a94",
+  "decision": "The node selected v2 at 23/25 against incumbent #1544 at 18/25. The earlier in-house registration was #1805.",
+  "epoch": 246,
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/DATACENTER_TELEMETRY_VERIFY-v2.safetensors",
+  "bytes": 3162936,
+  "sha256": "4c7b678ed337e5f70563521ed119e69894e2293835261f95360ad60cb5a0e153",
+  "keccak256": "185258605e9335fa5744f2cf69ced8177980a1254f1a748a3e0873318d2390e6",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/DATACENTER_TELEMETRY_VERIFY-v2/runnable",
+  "probe": {
+    "date_utc": "2026-12-22",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "185258605e9335fa5744f2cf69ced8177980a1254f1a748a3e0873318d2390e6",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "185258605e9335fa5744f2cf69ced8177980a1254f1a748a3e0873318d2390e6",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3195577642
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 368,
+    "foundation_correct": 293,
+    "adapter_correct": 336
+  },
+  "public_illustration": {
+    "prompt": "What was the power draw of rack Juniper 9 at 11:00 UTC in kW?",
+    "reference": "The Juniper 9 power meter read 7.4 kW at 11:00 UTC. Its configured circuit limit was 12.0 kW. At 11:15 UTC the meter read 8.1 kW.",
+    "chosen": "7.4",
+    "rejected": "12.0"
+  }
+}

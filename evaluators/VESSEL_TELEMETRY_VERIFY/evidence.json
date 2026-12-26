@@ -1,0 +1,74 @@
+{
+  "family": "VESSEL_TELEMETRY_VERIFY",
+  "intent": "VESSEL_TELEMETRY_VERIFY_GENERAL",
+  "field": "speed_knots",
+  "version": "VESSEL_TELEMETRY_VERIFY v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1916,
+  "stage": "rejected",
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1916",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x5c6d2bae6744dedca5047de2ff96de703c4d757423b01bc889388a89ba09f21b",
+  "decision": "The network recorded a RAM limit during scoring. The paired results come from the hosted comparison of the registered weights with the same foundation.",
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/VESSEL_TELEMETRY_VERIFY.safetensors",
+  "bytes": 3162936,
+  "sha256": "dee268c60358c74514ed8e9f61748a53f2f35694aaf92a8a0139bd75943db5ea",
+  "keccak256": "d9cd6254d6fa9b94aa3138a312c0eb59d3ad7037adb4168958a0cabfef98a0b6",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/VESSEL_TELEMETRY_VERIFY/runnable",
+  "probe": {
+    "date_utc": "2026-12-22",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "d9cd6254d6fa9b94aa3138a312c0eb59d3ad7037adb4168958a0cabfef98a0b6",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "d9cd6254d6fa9b94aa3138a312c0eb59d3ad7037adb4168958a0cabfef98a0b6",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3217008082
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 208,
+    "foundation_correct": 155,
+    "adapter_correct": 168
+  },
+  "public_illustration": {
+    "prompt": "What was the speed over ground of vessel Dawn in knots at 09:15 UTC?",
+    "reference": "The position report at 09:15 UTC lists speed over ground as 12,600 milliknots and speed through water as 13.1 knots. The previous report at 09:10 UTC listed 11,800 milliknots over ground.",
+    "chosen": "12.6",
+    "rejected": "13.1"
+  },
+  "field_role": "scored",
+  "format_version": 3,
+  "schema_url": "https://devnode.telegraphprotocol.com/engine/v1/intents/VESSEL_TELEMETRY_VERIFY_GENERAL",
+  "replay_sample_sha256": "36996387c79f1037c252484e9197f762ee0ca44352cb7ea3eb5db3c8e6e263ec"
+}

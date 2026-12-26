@@ -1,0 +1,74 @@
+{
+  "family": "WEB_SEARCH",
+  "intent": "WEB_SEARCH_GENERAL",
+  "field": "brief",
+  "version": "WEB_SEARCH v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1900,
+  "stage": "rejected",
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1900",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x01d3d73b663a0ee41b5ddfee601fe2397a9c8950bc5c97251da14762e0a6290b",
+  "decision": "On the network’s matched sample the adapter got 28/29 correct against 27/29 for incumbent #964. Promotion required a two-pair lead. This version led by one.",
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/WEB_SEARCH.safetensors",
+  "bytes": 3162920,
+  "sha256": "62a0738d4fc751f4f60489e9c753cdd77c4bdec44f1a664100fb2a2b91b76f9e",
+  "keccak256": "b683b70d0e33a6cdaf82537afd031d6888d981c03c7dac3c853091aa6ace0d07",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/WEB_SEARCH/runnable",
+  "probe": {
+    "date_utc": "2026-12-22",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "b683b70d0e33a6cdaf82537afd031d6888d981c03c7dac3c853091aa6ace0d07",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "b683b70d0e33a6cdaf82537afd031d6888d981c03c7dac3c853091aa6ace0d07",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3221357051
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 208,
+    "foundation_correct": 163,
+    "adapter_correct": 207
+  },
+  "public_illustration": {
+    "prompt": "What time does the Ridge museum open to the public on Saturdays?",
+    "reference": "The museum’s current visitor page gives public Saturday hours of 10:30 to 17:00. Its member page allows members in from 09:30. The previous summer timetable is archived.",
+    "chosen": "The museum opens to the public at 10:30 on Saturdays.",
+    "rejected": "The museum opens to the public at 09:30 on Saturdays."
+  },
+  "field_role": "processed",
+  "format_version": 3,
+  "schema_url": "https://devnode.telegraphprotocol.com/engine/v1/intents/WEB_SEARCH_GENERAL",
+  "replay_sample_sha256": "f088dc03bb5fd142fafbe07b16a9f53491d4fdd23b15152a02c5b5c8dc20dd25"
+}

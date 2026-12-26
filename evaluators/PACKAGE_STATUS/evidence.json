@@ -1,0 +1,72 @@
+{
+  "family": "PACKAGE_STATUS",
+  "intent": "PACKAGE_STATUS_GENERAL",
+  "field": "delivered",
+  "version": "PACKAGE_STATUS v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1716,
+  "stage": "canonical",
+  "rank": 1,
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1716",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0xccf9db43760ba6113fab5c27898f7df4efd6ac55fdc651d9e5ff4fbc2f022688",
+  "decision": "The node selected the first canonical adapter at 23/24 against the foundation’s 21/24.",
+  "epoch": 227,
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/PACKAGE_STATUS.safetensors",
+  "bytes": 3162928,
+  "sha256": "1960a4552fd3248c3a2603a18221017ab42c09de8ac739a912c393d4af494557",
+  "keccak256": "46d38a2d10db6dd9f9c77d3d4ef55c114a392f836f6f6b4d8857f25527733ab6",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/PACKAGE_STATUS/runnable",
+  "probe": {
+    "date_utc": "2026-12-19",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "46d38a2d10db6dd9f9c77d3d4ef55c114a392f836f6f6b4d8857f25527733ab6",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "46d38a2d10db6dd9f9c77d3d4ef55c114a392f836f6f6b4d8857f25527733ab6",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3213842532
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 150,
+    "foundation_correct": 102,
+    "adapter_correct": 129
+  },
+  "public_illustration": {
+    "prompt": "Was parcel RZ91 delivered to its buyer?",
+    "reference": "The buyer refused parcel RZ91. The carrier returned the package and recorded delivery to the sender’s warehouse on Friday.",
+    "chosen": "false",
+    "rejected": "true"
+  }
+}

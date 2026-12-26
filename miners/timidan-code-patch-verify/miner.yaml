@@ -1,0 +1,49 @@
+version: '1'
+kind: miner
+slug: timidan-code-patch-verify
+protocol: generic
+name: Required CI checks
+description: Read an approved CI report for one pinned change. Reconcile the completed
+  run and all required test outcomes.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /code-patch-verify
+  external_path: /s2p2/miners/code-patch-verify
+  method: POST
+  description: Read an approved CI report for one pinned change. Reconcile the completed
+    run and all required test outcomes.
+  intents:
+  - CODE_PATCH_VERIFY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: patch
+        type: string
+        description: Repository and commit, pull request or CI run to check
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: passed
+  supported_intents:
+  - CODE_PATCH_VERIFY_GENERAL
+intent_mapping:
+  CODE_PATCH_VERIFY_GENERAL:
+    endpoint: /code-patch-verify
+    input:
+      patch:
+        from: patch
+        how: Preserve the pinned revision, required checks, run identifier, approval
+          and reported outcomes together.
+    output:
+      conclusion:
+        path: conclusion
+      passed:
+        path: passed
+      commit:
+        path: commit
+      pipeline:
+        path: pipeline
+errors:
+  message_path: error

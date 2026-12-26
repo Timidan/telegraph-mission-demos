@@ -1,0 +1,72 @@
+{
+  "family": "CONTRACT_OBLIGATION_AUDIT",
+  "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+  "field": "verdict",
+  "version": "CONTRACT_OBLIGATION_AUDIT v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1798,
+  "stage": "canonical",
+  "rank": 1,
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1798",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x7501c30ba710d7b92bc76f02b42a5330422e1f9ec7ee51a32ee745aa67d2c577",
+  "decision": "The node selected this family’s first canonical adapter at 26/30 against the foundation’s 24/30.",
+  "epoch": 237,
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/CONTRACT_OBLIGATION_AUDIT.safetensors",
+  "bytes": 3162936,
+  "sha256": "4a3e58f618b37d8daf9cefe83d0bf32b85609d5818b8d64f880245a0471eee8b",
+  "keccak256": "686b7ad93847dbb2a292823ffaf40973bfd8652637b00534fed2df01cc0f1225",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/CONTRACT_OBLIGATION_AUDIT/runnable",
+  "probe": {
+    "date_utc": "2026-12-20",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "686b7ad93847dbb2a292823ffaf40973bfd8652637b00534fed2df01cc0f1225",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "686b7ad93847dbb2a292823ffaf40973bfd8652637b00534fed2df01cc0f1225",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3213670548
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 192,
+    "foundation_correct": 154,
+    "adapter_correct": 173
+  },
+  "public_illustration": {
+    "prompt": "Did the supplier satisfy the sole notice obligation?",
+    "reference": "Notice was originally due 10 March. Both parties signed an amendment on 6 March extending that deadline to 15 March. The supplier sent the required notice on 13 March.",
+    "chosen": "Compliant",
+    "rejected": "Non-compliant"
+  }
+}

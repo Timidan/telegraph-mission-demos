@@ -1,0 +1,58 @@
+{
+  "registration_id": 6668,
+  "intent": "CODE_PATCH_VERIFY_GENERAL",
+  "started_utc": "2026-12-26T03:31:02.075207+00:00",
+  "method": "POST",
+  "path": "/code-patch-verify",
+  "scored_field": "passed",
+  "example": {
+    "started_utc": "2026-12-26T03:31:02.075207+00:00",
+    "request": {
+      "patch": "kites/invoices@92b231e333f1d3908eb31ee71d46239937559d6c; required: build, unit, audit; approved CI record: kites/invoices@92b231e333f1d3908eb31ee71d46239937559d6c, release #23, completed success; build=pass, unit=pass, audit=success"
+    },
+    "status": 200,
+    "seconds": 0.447,
+    "response": {
+      "conclusion": "success",
+      "passed": true,
+      "commit": "92b231e333f1d3908eb31ee71d46239937559d6c",
+      "pipeline": "release #23"
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:31:02.522460+00:00",
+    "request": {
+      "patch": "kites/invoices@92b231e333f1d3908eb31ee71d46239937559d6c; required: build, unit, audit; approved CI record: kites/invoices@92b231e333f1d3908eb31ee71d46239937559d6c, release #23, completed failure; build=pass, unit=pass, audit=failure"
+    },
+    "status": 200,
+    "seconds": 0.448,
+    "response": {
+      "conclusion": "failure",
+      "passed": false,
+      "commit": "92b231e333f1d3908eb31ee71d46239937559d6c",
+      "pipeline": "release #23"
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:31:03.446087+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.461,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "refusal": {
+      "started_utc": "2026-12-26T03:31:02.970783+00:00",
+      "request": {
+        "patch": "kites/invoices@92b231e333f1d3908eb31ee71d46239937559d6c; required: build, unit, audit; approved CI record: kites/invoices@9122c063bf4cd64db7290dd2cc33f3ea052d3363, release #23, completed success; build=pass, unit=pass, audit=success"
+      },
+      "status": 422,
+      "seconds": 0.475,
+      "response": {
+        "error": "The CI record belongs to another repository or revision."
+      }
+    }
+  }
+}

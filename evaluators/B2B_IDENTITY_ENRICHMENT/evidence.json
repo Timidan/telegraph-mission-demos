@@ -1,0 +1,72 @@
+{
+  "family": "B2B_IDENTITY_ENRICHMENT",
+  "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+  "field": "employee_count",
+  "version": "B2B_IDENTITY_ENRICHMENT v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1804,
+  "stage": "canonical",
+  "rank": 1,
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1804",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x55e1c36f5c6b724591f3886cf8ac7fba65fa441a443ed90bd56c1cd59267a053",
+  "decision": "The node recorded 23/24 against incumbent #1491, whose entry has no scored pairs (0/0). For a like-for-like comparison, the foundation and adapter scored the same held-out decisions.",
+  "epoch": 238,
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/B2B_IDENTITY_ENRICHMENT.safetensors",
+  "bytes": 3162936,
+  "sha256": "b136e55535d9c7ac43b8a44d6a95cb59b20eab26863fa97700480bdcc06d9681",
+  "keccak256": "f531b3f238645d6272c5cbbe7d97a3e6529101ba490d2ffa08d5b3073254ffd7",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/B2B_IDENTITY_ENRICHMENT/runnable",
+  "probe": {
+    "date_utc": "2026-12-20",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "f531b3f238645d6272c5cbbe7d97a3e6529101ba490d2ffa08d5b3073254ffd7",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "f531b3f238645d6272c5cbbe7d97a3e6529101ba490d2ffa08d5b3073254ffd7",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3216480868
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 160,
+    "foundation_correct": 149,
+    "adapter_correct": 160
+  },
+  "public_illustration": {
+    "prompt": "How many staff are on the payroll of Amari Field Ltd?",
+    "reference": "The signed April directory lists 146 employees for Amari Field Ltd and 608 across Amari Holdings, including its subsidiaries.",
+    "chosen": "146",
+    "rejected": "608"
+  }
+}

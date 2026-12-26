@@ -1,0 +1,70 @@
+{
+  "registration_id": 6549,
+  "intent": "CRYPTO_PRICE_USD",
+  "started_utc": "2026-12-26T03:15:53.532399+00:00",
+  "method": "POST",
+  "path": "/crypto-price-usd",
+  "scored_field": "price_usd",
+  "example": {
+    "request": {
+      "symbol": "ETH"
+    },
+    "status": 200,
+    "seconds": 1.067,
+    "response": {
+      "price_usd": 1566.97
+    }
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.476,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "observations": [
+    {
+      "started_utc": "2026-12-22T04:44:50.924081+00:00",
+      "example_status": 200,
+      "seconds": 1.754,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T08:06:41.617559+00:00",
+      "example_status": 200,
+      "seconds": 1.827,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:04:05.764673+00:00",
+      "example_status": 200,
+      "seconds": 2.518,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:59:49.847478+00:00",
+      "example_status": 200,
+      "seconds": 3.76,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T10:51:50.448629+00:00",
+      "example_status": 200,
+      "seconds": 2.264,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T11:56:54.909947+00:00",
+      "example_status": 200,
+      "seconds": 1.14,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-26T03:15:53.532399+00:00",
+      "example_status": 200,
+      "seconds": 1.067,
+      "empty_status": 422
+    }
+  ]
+}

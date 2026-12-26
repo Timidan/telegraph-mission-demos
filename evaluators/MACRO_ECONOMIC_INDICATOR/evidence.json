@@ -1,0 +1,74 @@
+{
+  "family": "MACRO_ECONOMIC_INDICATOR",
+  "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+  "field": "rate_pct",
+  "version": "MACRO_ECONOMIC_INDICATOR v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1977,
+  "stage": "rejected",
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1977",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x78e6103310edaaff7d9b812161b60a0472eba839acdab160abef0f98a4a26600",
+  "decision": "The network recorded a RAM limit during scoring. The paired results come from the hosted comparison of the registered weights with the same foundation.",
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/MACRO_ECONOMIC_INDICATOR.safetensors",
+  "bytes": 3162936,
+  "sha256": "715c1257155a54cf31dc3db714dd3d6ff601ce0aed3469a669a8a7cd4a0d673f",
+  "keccak256": "561f54c8c658de5b55fad70f1ce98a6e1bd8dcf55aa79a2a505c6281618172f5",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/MACRO_ECONOMIC_INDICATOR/runnable",
+  "probe": {
+    "date_utc": "2026-12-22",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "561f54c8c658de5b55fad70f1ce98a6e1bd8dcf55aa79a2a505c6281618172f5",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "561f54c8c658de5b55fad70f1ce98a6e1bd8dcf55aa79a2a505c6281618172f5",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3216178312
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 208,
+    "foundation_correct": 151,
+    "adapter_correct": 199
+  },
+  "public_illustration": {
+    "prompt": "What is the 2023 unemployment rate in percent of the total labour force for Lydora?",
+    "reference": "The fictional indicator table lists Lydora for 2023. Total labour force is 80,000 and unemployed people number 4,400. The youth unemployment rate is 9.4%. The table uses the total labour force as the denominator for the national rate.",
+    "chosen": "5.5",
+    "rejected": "9.4"
+  },
+  "field_role": "scored",
+  "format_version": 5,
+  "schema_url": "https://devnode.telegraphprotocol.com/engine/v1/intents/MACRO_ECONOMIC_INDICATOR_GENERAL",
+  "replay_sample_sha256": "fa55f2278a12e832151c60d6096a8ebf2069faef3c69fa07de6f8e6f00aa28d8"
+}

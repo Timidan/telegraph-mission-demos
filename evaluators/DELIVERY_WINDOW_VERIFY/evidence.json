@@ -1,0 +1,72 @@
+{
+  "family": "DELIVERY_WINDOW_VERIFY",
+  "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+  "field": "transit_days_max",
+  "version": "DELIVERY_WINDOW_VERIFY v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1709,
+  "stage": "canonical",
+  "rank": 1,
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1709",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0xf1128c9ee5739d3da2105683eda7533355ab9e9e7318dd8c992be322ad7e8228",
+  "decision": "The adapter and foundation each scored 20/23 on the main sample. The adapter won the first tie-break, 19/23 against 17/23.",
+  "epoch": 227,
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/DELIVERY_WINDOW_VERIFY.safetensors",
+  "bytes": 3162936,
+  "sha256": "f41b4ce4598e8764b5de602f41b43e15141f03cd2d7672d9e862bb827a97cdbf",
+  "keccak256": "daaf67bf4732a3032a18423dd5d673f9fb8908b4ed53e2f8966c2ac340460112",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/DELIVERY_WINDOW_VERIFY/runnable",
+  "probe": {
+    "date_utc": "2026-12-19",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "daaf67bf4732a3032a18423dd5d673f9fb8908b4ed53e2f8966c2ac340460112",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "daaf67bf4732a3032a18423dd5d673f9fb8908b4ed53e2f8966c2ac340460112",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3216939528
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 200,
+    "foundation_correct": 137,
+    "adapter_correct": 184
+  },
+  "public_illustration": {
+    "prompt": "How many business days at most does Delta Post allow from Alder to Birch?",
+    "reference": "The current Delta Post table allows 2–4 business days from Alder to Birch. Birch to Alder takes 3–6 business days.",
+    "chosen": "4",
+    "rejected": "6"
+  }
+}

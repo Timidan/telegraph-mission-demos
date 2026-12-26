@@ -1,0 +1,74 @@
+{
+  "family": "LIVE_SHELF_PRICE",
+  "intent": "LIVE_SHELF_PRICE_GENERAL",
+  "field": "price",
+  "version": "LIVE_SHELF_PRICE v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1820,
+  "stage": "rejected",
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1820",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x59c251080de6debcdc8bbc19c52fd010049a085045f34b9c386d2bdeef6d70df",
+  "decision": "On the network’s matched sample the adapter got 23/24 correct against 22/24 for incumbent #1603. Promotion required a two-pair lead. This version led by one.",
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/LIVE_SHELF_PRICE.safetensors",
+  "bytes": 3162928,
+  "sha256": "785cf22f75431e7cd0e06079c10ea7ef2353ef5a7e581235c3a010866ef44846",
+  "keccak256": "b36073c07e178263bd07204fcce524782ce6eb8f9e5880346e1fb570082953f6",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/LIVE_SHELF_PRICE/runnable",
+  "probe": {
+    "date_utc": "2026-12-21",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "b36073c07e178263bd07204fcce524782ce6eb8f9e5880346e1fb570082953f6",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "b36073c07e178263bd07204fcce524782ce6eb8f9e5880346e1fb570082953f6",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3220083328
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 160,
+    "foundation_correct": 156,
+    "adapter_correct": 160
+  },
+  "public_illustration": {
+    "prompt": "What is the regular shelf price in USD for one 750 ml bottle of Reed oil at West Road?",
+    "reference": "West Road shelf labels show 465 cents for 750 ml and 530 cents for one litre. A coupon lowers the 750 ml price to 395 cents at checkout. The shopper wants the shelf label before coupons.",
+    "chosen": "4.65",
+    "rejected": "3.95"
+  },
+  "field_role": "scored",
+  "format_version": 3,
+  "schema_url": "https://devnode.telegraphprotocol.com/engine/v1/intents/LIVE_SHELF_PRICE_GENERAL",
+  "replay_sample_sha256": "8e70f88ea61ed68259aae9b10df71652ae3faa95c7845746d1ff31c019878556"
+}

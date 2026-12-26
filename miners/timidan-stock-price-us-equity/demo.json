@@ -1,0 +1,70 @@
+{
+  "registration_id": 6554,
+  "intent": "STOCK_PRICE_US_EQUITY",
+  "started_utc": "2026-12-26T03:15:57.746331+00:00",
+  "method": "POST",
+  "path": "/stock-price-us-equity",
+  "scored_field": "price_usd",
+  "example": {
+    "request": {
+      "ticker": "MSFT"
+    },
+    "status": 200,
+    "seconds": 0.671,
+    "response": {
+      "price_usd": 466.63
+    }
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.436,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "observations": [
+    {
+      "started_utc": "2026-12-22T04:44:56.947666+00:00",
+      "example_status": 200,
+      "seconds": 1.797,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T08:06:49.414541+00:00",
+      "example_status": 200,
+      "seconds": 0.936,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:04:13.226713+00:00",
+      "example_status": 200,
+      "seconds": 1.992,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:59:59.925075+00:00",
+      "example_status": 200,
+      "seconds": 4.047,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T10:51:58.797882+00:00",
+      "example_status": 200,
+      "seconds": 2.256,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T11:57:01.245851+00:00",
+      "example_status": 200,
+      "seconds": 2.656,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-26T03:15:57.746331+00:00",
+      "example_status": 200,
+      "seconds": 0.671,
+      "empty_status": 422
+    }
+  ]
+}

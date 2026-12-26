@@ -1,0 +1,43 @@
+version: '1'
+kind: miner
+slug: timidan-telegraph-knowledge
+protocol: generic
+name: Telegraph reference desk
+description: Answer Telegraph protocol and miner validation questions with sources.
+  Look up country identifiers and capitals.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /telegraph-knowledge
+  external_path: /s2p2/miners/telegraph-knowledge
+  method: POST
+  description: Answer Telegraph protocol and miner validation questions with sources.
+    Look up country identifiers and capitals.
+  intents:
+  - TELEGRAPH_KNOWLEDGE_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: question
+        type: string
+        description: The question
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: knowledge_topic
+  supported_intents:
+  - TELEGRAPH_KNOWLEDGE_GENERAL
+intent_mapping:
+  TELEGRAPH_KNOWLEDGE_GENERAL:
+    endpoint: /telegraph-knowledge
+    input:
+      question:
+        from: question
+    output:
+      knowledge_topic:
+        path: knowledge_topic
+      brief:
+        path: brief
+errors:
+  message_path: error

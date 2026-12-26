@@ -1,0 +1,63 @@
+{
+  "registration_id": 6697,
+  "intent": "LIVE_SHELF_PRICE_GENERAL",
+  "started_utc": "2026-12-26T03:31:04.357698+00:00",
+  "method": "POST",
+  "path": "/live-shelf-price",
+  "scored_field": "price",
+  "example": {
+    "started_utc": "2026-12-26T03:31:04.357698+00:00",
+    "request": {
+      "product": "Steam app 620",
+      "store": "Steam US"
+    },
+    "status": 200,
+    "seconds": 0.821,
+    "response": {
+      "price": 1.99,
+      "currency": "USD",
+      "product": "Portal 2",
+      "store": "Steam US",
+      "date": "2026-12-26"
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:31:05.178708+00:00",
+    "request": {
+      "product": "Steam app 620",
+      "store": "Steam GB"
+    },
+    "status": 200,
+    "seconds": 0.908,
+    "response": {
+      "price": 1.63,
+      "currency": "GBP",
+      "product": "Portal 2",
+      "store": "Steam GB",
+      "date": "2026-12-26"
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:31:06.867445+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.435,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "refusal": {
+      "started_utc": "2026-12-26T03:31:06.086590+00:00",
+      "request": {
+        "product": "App 730",
+        "store": "Steam US"
+      },
+      "status": 422,
+      "seconds": 0.781,
+      "response": {
+        "error": "No supported positive retail price for this app and market."
+      }
+    }
+  }
+}

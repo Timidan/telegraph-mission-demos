@@ -1,0 +1,49 @@
+version: '1'
+kind: miner
+slug: timidan-invoice-ledger-reconcile
+protocol: generic
+name: Invoice reconciliation
+description: Reconcile invoice references, currency and totals against supplied journal
+  entries or purchase and receipt records. Include posting and reversal details.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /invoice-ledger-reconcile
+  external_path: /s2p2/miners/invoice-ledger-reconcile
+  method: POST
+  description: Reconcile invoice references, currency and totals against supplied
+    journal entries or purchase and receipt records. Include posting and reversal
+    details.
+  intents:
+  - INVOICE_LEDGER_RECONCILE_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: invoice
+        type: string
+        description: Invoice number or reference
+        intents:
+        - '*'
+      - name: ledger
+        type: string
+        description: Ledger or account to reconcile against
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: reconciled
+  supported_intents:
+  - INVOICE_LEDGER_RECONCILE_GENERAL
+intent_mapping:
+  INVOICE_LEDGER_RECONCILE_GENERAL:
+    endpoint: /invoice-ledger-reconcile
+    input:
+      invoice:
+        from: invoice
+      ledger:
+        from: ledger
+    output:
+      reconciled:
+        path: reconciled
+errors:
+  message_path: error

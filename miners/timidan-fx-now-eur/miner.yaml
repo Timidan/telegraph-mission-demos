@@ -1,0 +1,42 @@
+version: '1'
+kind: miner
+slug: timidan-fx-now-eur
+protocol: generic
+name: USD to EUR indicative rate
+description: Read the public Coinbase spot reference in EUR per USD. Verify it against
+  the reciprocal rate.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /fx-now-eur
+  external_path: /s2p2/miners/fx-now-eur
+  method: POST
+  description: Read the public Coinbase spot reference in EUR per USD. Verify it against
+    the reciprocal rate.
+  intents:
+  - FX_NOW_EUR
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: currency
+        type: string
+        description: 'Currency code, quoted per US dollar: how many of it one US dollar
+          buys, e.g. EUR'
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: rate
+  supported_intents:
+  - FX_NOW_EUR
+intent_mapping:
+  FX_NOW_EUR:
+    endpoint: /fx-now-eur
+    input:
+      currency:
+        from: currency
+    output:
+      rate:
+        path: rate
+errors:
+  message_path: error

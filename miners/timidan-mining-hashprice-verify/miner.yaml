@@ -1,0 +1,43 @@
+version: '1'
+kind: miner
+slug: timidan-mining-hashprice-verify
+protocol: generic
+name: Bitcoin block hashprice
+description: Compute single-block sats per PH/s per day from the confirmed coinbase payout and block difficulty.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /mining-hashprice-verify
+  external_path: /s2p2/miners/mining-hashprice-verify
+  method: POST
+  description: Compute single-block sats per PH/s per day from the confirmed coinbase payout and block difficulty.
+  intents:
+  - MINING_HASHPRICE_VERIFY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: block_height
+        type: integer
+        description: Bitcoin block height
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: hashprice_sats_per_ph_day
+  supported_intents:
+  - MINING_HASHPRICE_VERIFY_GENERAL
+intent_mapping:
+  MINING_HASHPRICE_VERIFY_GENERAL:
+    endpoint: /mining-hashprice-verify
+    input:
+      block_height:
+        from: block_height
+    output:
+      hashprice_sats_per_ph_day:
+        path: hashprice_sats_per_ph_day
+      block_height:
+        path: block_height
+      hashrate_eh_s:
+        path: hashrate_eh_s
+errors:
+  message_path: error

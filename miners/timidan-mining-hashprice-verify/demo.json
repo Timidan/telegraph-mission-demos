@@ -1,0 +1,68 @@
+{
+  "registration_id": 6884,
+  "intent": "MINING_HASHPRICE_VERIFY_GENERAL",
+  "started_utc": "2026-12-26T03:20:08.155125+00:00",
+  "method": "POST",
+  "path": "/mining-hashprice-verify",
+  "scored_field": "hashprice_sats_per_ph_day",
+  "example": {
+    "request": {
+      "block_height": 840000
+    },
+    "status": 200,
+    "seconds": 2.281,
+    "response": {
+      "block_height": 840000,
+      "hashprice_sats_per_ph_day": 948924.848225,
+      "hashrate_eh_s": 618.393392
+    },
+    "started_utc": "2026-12-26T03:20:08.155125+00:00"
+  },
+  "second_example": {
+    "request": {
+      "block_height": 900000
+    },
+    "status": 200,
+    "seconds": 2.966,
+    "response": {
+      "block_height": 900000,
+      "hashprice_sats_per_ph_day": 49790.19665,
+      "hashrate_eh_s": 908.974603
+    },
+    "started_utc": "2026-12-26T03:18:49.954617+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.444,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "block_height": "899995"
+      },
+      "status": 200,
+      "seconds": 3.41,
+      "response": {
+        "block_height": 899995,
+        "hashprice_sats_per_ph_day": 49740.584017,
+        "hashrate_eh_s": 908.974603
+      },
+      "started_utc": "2026-12-22T04:39:00.220923+00:00"
+    },
+    "refusal": {
+      "request": {
+        "block_height": -1
+      },
+      "status": 422,
+      "seconds": 0.58,
+      "response": {
+        "error": "Invalid numeric value for block_height"
+      },
+      "started_utc": "2026-12-22T04:39:00.220923+00:00"
+    }
+  }
+}

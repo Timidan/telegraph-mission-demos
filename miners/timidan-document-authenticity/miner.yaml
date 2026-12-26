@@ -1,0 +1,49 @@
+version: '1'
+kind: miner
+slug: timidan-document-authenticity
+protocol: generic
+name: US public law edition check
+description: Compare the SHA-256 checksum supplied with a US Public Law number to
+  the exact PDF published by GPO.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /document-authenticity
+  external_path: /s2p2/miners/document-authenticity
+  method: POST
+  description: Compare the SHA-256 checksum supplied with a US Public Law number to
+    the exact PDF published by GPO.
+  intents:
+  - DOCUMENT_AUTHENTICITY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: document
+        type: string
+        description: The document, or a link to it
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: authentic
+  supported_intents:
+  - DOCUMENT_AUTHENTICITY_GENERAL
+intent_mapping:
+  DOCUMENT_AUTHENTICITY_GENERAL:
+    endpoint: /document-authenticity
+    input:
+      document:
+        from: document
+        how: Preserve the supplied text exactly. Compare the SHA-256 checksum supplied
+          with a US Public Law number to the exact PDF published by GPO.
+    output:
+      authentic:
+        path: authentic
+      document:
+        path: document
+      verdict:
+        path: verdict
+      evidence:
+        path: evidence
+errors:
+  message_path: error

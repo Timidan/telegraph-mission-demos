@@ -1,0 +1,43 @@
+version: '1'
+kind: miner
+slug: timidan-event-outcome-resolution
+protocol: generic
+name: Football match results
+description: Resolve men's World Cup winners and match results or dated results from
+  the top five European football leagues using OpenFootball archives.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /event-outcome-resolution
+  external_path: /s2p2/miners/event-outcome-resolution
+  method: POST
+  description: Resolve men's World Cup winners and match results or dated results
+    from the top five European football leagues using OpenFootball archives.
+  intents:
+  - EVENT_OUTCOME_RESOLUTION_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: event
+        type: string
+        description: The event or question to resolve
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: outcome
+  supported_intents:
+  - EVENT_OUTCOME_RESOLUTION_GENERAL
+intent_mapping:
+  EVENT_OUTCOME_RESOLUTION_GENERAL:
+    endpoint: /event-outcome-resolution
+    input:
+      event:
+        from: event
+    output:
+      outcome:
+        path: outcome
+      resolved_yes:
+        path: resolved_yes
+errors:
+  message_path: error

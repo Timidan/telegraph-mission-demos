@@ -1,0 +1,62 @@
+{
+  "registration_id": 6706,
+  "intent": "VIDEO_VERIFICATION_GENERAL",
+  "started_utc": "2026-12-26T03:42:08.532009+00:00",
+  "method": "POST",
+  "path": "/video-verification",
+  "scored_field": "verdict",
+  "example": {
+    "started_utc": "2026-12-26T03:42:08.532009+00:00",
+    "request": {
+      "video_url": "https://images-assets.nasa.gov/video/GSFC_20130531_GPM_m11288_Raindrop_Only/GSFC_20130531_GPM_m11288_Raindrop_Only~orig.mp4"
+    },
+    "status": 200,
+    "seconds": 0.988,
+    "response": {
+      "verdict": "Synthetic",
+      "evidence": [
+        "https://images.nasa.gov/details/GSFC_20130531_GPM_m11288_Raindrop_Only",
+        "https://images-api.nasa.gov/asset/GSFC_20130531_GPM_m11288_Raindrop_Only"
+      ],
+      "summary": "NASA lists this file as an animation in the title and description. Synthetic here means animated, with no inference about AI."
+    }
+  },
+  "second_example": {
+    "started_utc": "2026-12-26T03:42:09.519976+00:00",
+    "request": {
+      "video_url": "https://images-assets.nasa.gov/video/JPL-20250318-NISARf-0001-NISAR_Animation_Reel/JPL-20250318-NISARf-0001-NISAR_Animation_Reel~orig.mp4"
+    },
+    "status": 200,
+    "seconds": 1.015,
+    "response": {
+      "verdict": "Synthetic",
+      "evidence": [
+        "https://images.nasa.gov/details/JPL-20250318-NISARf-0001-NISAR_Animation_Reel",
+        "https://images-api.nasa.gov/asset/JPL-20250318-NISARf-0001-NISAR_Animation_Reel"
+      ],
+      "summary": "NASA lists this file as an animation in the title and description. Synthetic here means animated, with no inference about AI."
+    }
+  },
+  "missing_fields": {
+    "started_utc": "2026-12-26T03:42:10.987532+00:00",
+    "request": {},
+    "status": 422,
+    "seconds": 0.451,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "refusal": {
+      "started_utc": "2026-12-26T03:42:10.534750+00:00",
+      "request": {
+        "video_url": "https://images-assets.nasa.gov/video/JPL-20250318-NISARf-0001-NISAR_Animation_Reel/JPL-20250318-NISARf-0001-NISAR_Animation_Reel~archive.mp4"
+      },
+      "status": 422,
+      "seconds": 0.453,
+      "response": {
+        "error": "Use an original or listed MP4 rendition in NASA's video archive."
+      }
+    }
+  }
+}

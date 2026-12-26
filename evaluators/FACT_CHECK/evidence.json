@@ -1,0 +1,72 @@
+{
+  "family": "FACT_CHECK",
+  "intent": "FACT_CHECK_GENERAL",
+  "field": "verdict",
+  "version": "FACT_CHECK v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1807,
+  "stage": "canonical",
+  "rank": 1,
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1807",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x35f3aa7af8a3093c5e122ad5909d985e171a631b62a9f284fd973fd3cb74ead6",
+  "decision": "The node recorded 30/30 for this adapter and 29/30 for incumbent #1114.",
+  "epoch": 239,
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/FACT_CHECK.safetensors",
+  "bytes": 3162920,
+  "sha256": "0be1b74d96ccb7dc41eefb806fc70383797a7e492eb1b30e8a7ee6c27cb18c58",
+  "keccak256": "fc7b1bf8357e06f9bd19064d829071ad97c45d13e2cf626475da149a56638978",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/FACT_CHECK/runnable",
+  "probe": {
+    "date_utc": "2026-12-20",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "fc7b1bf8357e06f9bd19064d829071ad97c45d13e2cf626475da149a56638978",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "fc7b1bf8357e06f9bd19064d829071ad97c45d13e2cf626475da149a56638978",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3218298020
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 160,
+    "foundation_correct": 130,
+    "adapter_correct": 160
+  },
+  "public_illustration": {
+    "prompt": "Classify the claim that the four depots shipped 12, 15, 20 and 16 crates, respectively.",
+    "reference": "The signed dispatch records show 12, 15, 23 and 18 crates in that order. Each depot counts equally. A two-out-of-four match is Mixed.",
+    "chosen": "Mixed",
+    "rejected": "True"
+  }
+}

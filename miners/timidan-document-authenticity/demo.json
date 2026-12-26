@@ -1,0 +1,83 @@
+{
+  "registration_id": 6707,
+  "intent": "DOCUMENT_AUTHENTICITY_GENERAL",
+  "started_utc": "2026-12-26T03:18:46.551726+00:00",
+  "method": "POST",
+  "path": "/document-authenticity",
+  "scored_field": "authentic",
+  "example": {
+    "request": {
+      "document": "Public Law 118-1, SHA-256 20c67109bfa94283742f0bb5b410128b18b59187f056e4b413177bf8296ffb29"
+    },
+    "status": 200,
+    "seconds": 1.052,
+    "response": {
+      "document": "Public Law 118-1",
+      "authentic": true,
+      "verdict": "Likely authentic",
+      "evidence": [
+        "https://www.govinfo.gov/content/pkg/PLAW-118publ1/pdf/PLAW-118publ1.pdf",
+        "SHA-256 20c67109bfa94283742f0bb5b410128b18b59187f056e4b413177bf8296ffb29",
+        "The supplied checksum matches the exact GPO PDF, without a separate signature check."
+      ]
+    },
+    "started_utc": "2026-12-26T03:18:46.551726+00:00"
+  },
+  "second_example": {
+    "request": {
+      "document": "Public Law 117-58, SHA-256 9f5806990c5b1a7561132fb159782891ecfb1b64bfd130b07701de7efe2aa853"
+    },
+    "status": 200,
+    "seconds": 4.88,
+    "response": {
+      "document": "Public Law 117-58",
+      "authentic": true,
+      "verdict": "Likely authentic",
+      "evidence": [
+        "https://www.govinfo.gov/content/pkg/PLAW-117publ58/pdf/PLAW-117publ58.pdf",
+        "SHA-256 9f5806990c5b1a7561132fb159782891ecfb1b64bfd130b07701de7efe2aa853",
+        "The supplied checksum matches the exact GPO PDF, without a separate signature check."
+      ]
+    },
+    "started_utc": "2026-12-26T03:20:06.580162+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.468,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "document": "PL 118-50 SHA256: baa093f0ae9b3df80c2da0e0ec533e5715bcc90c94cd01d4f0e66802a4bff2fd"
+      },
+      "status": 200,
+      "seconds": 3.42,
+      "response": {
+        "document": "Public Law 118-50",
+        "authentic": true,
+        "verdict": "Likely authentic",
+        "evidence": [
+          "https://www.govinfo.gov/content/pkg/PLAW-118publ50/pdf/PLAW-118publ50.pdf",
+          "SHA-256 baa093f0ae9b3df80c2da0e0ec533e5715bcc90c94cd01d4f0e66802a4bff2fd",
+          "The supplied checksum matches the exact GPO PDF, without a separate signature check."
+        ]
+      },
+      "started_utc": "2026-12-21T03:05:00.756498+00:00"
+    },
+    "refusal": {
+      "request": {
+        "document": "PL 118-50 SHA256: d86676ff491d31691b4d18e428e59632586704fd35c6d7752ba1019351e3671b"
+      },
+      "status": 422,
+      "seconds": 1.92,
+      "response": {
+        "error": "Checksum differs from GPO's PDF. A different edition or formatting cannot prove forgery."
+      },
+      "started_utc": "2026-12-21T03:05:00.756498+00:00"
+    }
+  }
+}

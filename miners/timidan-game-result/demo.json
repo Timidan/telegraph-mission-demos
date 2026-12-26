@@ -1,0 +1,77 @@
+{
+  "registration_id": 6651,
+  "intent": "GAME_RESULT_GENERAL",
+  "started_utc": "2026-12-26T03:18:38.683433+00:00",
+  "method": "POST",
+  "path": "/game-result",
+  "scored_field": "home_score",
+  "example": {
+    "request": {
+      "game": "Philadelphia Eagles vs Kansas City Chiefs, Super Bowl LVII, 2023-02-12"
+    },
+    "status": 200,
+    "seconds": 0.704,
+    "response": {
+      "home_team": "Philadelphia Eagles",
+      "away_team": "Kansas City Chiefs",
+      "home_score": 35,
+      "away_score": 38,
+      "date": "2023-02-12",
+      "winner": "Kansas City Chiefs"
+    },
+    "started_utc": "2026-12-26T03:18:38.683433+00:00"
+  },
+  "second_example": {
+    "request": {
+      "game": "NBA Dallas Mavericks at Boston Celtics 2024-06-17"
+    },
+    "status": 200,
+    "seconds": 1.45,
+    "response": {
+      "home_team": "Boston Celtics",
+      "away_team": "Dallas Mavericks",
+      "home_score": 106,
+      "away_score": 88,
+      "date": "2024-06-17",
+      "winner": "Boston Celtics"
+    },
+    "started_utc": "2026-12-26T03:20:02.786715+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.437,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "game": "FA Cup Final 2025, Manchester City vs Crystal Palace, 2025-05-17"
+      },
+      "status": 200,
+      "seconds": 1.16,
+      "response": {
+        "home_team": "Crystal Palace",
+        "away_team": "Manchester City",
+        "home_score": 1,
+        "away_score": 0,
+        "date": "2025-05-17",
+        "winner": "Crystal Palace"
+      },
+      "started_utc": "2026-12-22T10:37:44.488569+00:00"
+    },
+    "refusal": {
+      "request": {
+        "game": "Philadelphia Eagles vs Kansas City Chiefs, Super Bowl LVI, 2023-02-12"
+      },
+      "status": 422,
+      "seconds": 1.25,
+      "response": {
+        "error": "One complete fixture with matching sides is required."
+      },
+      "started_utc": "2026-12-22T10:37:44.488569+00:00"
+    }
+  }
+}

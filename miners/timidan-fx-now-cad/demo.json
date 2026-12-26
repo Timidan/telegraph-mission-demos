@@ -1,0 +1,70 @@
+{
+  "registration_id": 6704,
+  "intent": "FX_NOW_CAD",
+  "started_utc": "2026-12-26T03:15:55.551222+00:00",
+  "method": "POST",
+  "path": "/fx-now-cad",
+  "scored_field": "rate",
+  "example": {
+    "request": {
+      "currency": "CAD"
+    },
+    "status": 200,
+    "seconds": 0.615,
+    "response": {
+      "rate": 1.43643
+    }
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.601,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "observations": [
+    {
+      "started_utc": "2026-12-22T04:44:53.624880+00:00",
+      "example_status": 200,
+      "seconds": 1.084,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T08:06:44.507468+00:00",
+      "example_status": 200,
+      "seconds": 1.096,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:04:09.296513+00:00",
+      "example_status": 200,
+      "seconds": 0.918,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:59:54.621760+00:00",
+      "example_status": 200,
+      "seconds": 2.056,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T10:51:53.732872+00:00",
+      "example_status": 200,
+      "seconds": 1.348,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T11:56:57.332960+00:00",
+      "example_status": 200,
+      "seconds": 2.799,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-26T03:15:55.551222+00:00",
+      "example_status": 200,
+      "seconds": 0.615,
+      "empty_status": 422
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "registration_id": 6652,
+  "intent": "LOAN_INTEREST_RATE_QUOTE_GENERAL",
+  "started_utc": "2026-12-26T03:18:39.431662+00:00",
+  "method": "POST",
+  "path": "/loan-interest-rate-quote",
+  "scored_field": "rate_pct",
+  "example": {
+    "request": {
+      "rate": "Sterling Overnight Index Average (SONIA)"
+    },
+    "status": 200,
+    "seconds": 0.853,
+    "response": {
+      "rate_pct": 3.9848,
+      "series": "IUDSOIA",
+      "as_of": "2026-12-22",
+      "source": "Bank of England statistical database. SONIA and/or SONIA Compounded Index data licensed under the Open Government Licence v3.0 and copyright the Governor and Company of the Bank of England. The trade marks “Bank of England” and “SONIA” are registered trade marks of the Bank of England."
+    },
+    "started_utc": "2026-12-26T03:18:39.431662+00:00"
+  },
+  "second_example": {
+    "request": {
+      "rate": "Bank of Canada target for the overnight rate"
+    },
+    "status": 200,
+    "seconds": 1.508,
+    "response": {
+      "rate_pct": 2.75,
+      "series": "V39079",
+      "as_of": "2026-12-23",
+      "source": "Bank of Canada, unchanged policy rate. Available free from https://www.bankofcanada.ca/valet/observations/V39079/json?recent=8"
+    },
+    "started_utc": "2026-12-26T03:20:03.580593+00:00"
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.451,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "earlier_checks": {
+    "alternate": {
+      "request": {
+        "rate": "Bank of Canada target for the overnight rate"
+      },
+      "status": 200,
+      "seconds": 0.73,
+      "response": {
+        "rate_pct": 2.75,
+        "series": "V39079",
+        "as_of": "2026-12-18",
+        "source": "Bank of Canada, unchanged policy rate. Available free from https://www.bankofcanada.ca/valet/observations/V39079/json?recent=8"
+      },
+      "started_utc": "2026-12-22T06:43:00.270071+00:00"
+    },
+    "refusal": {
+      "request": {
+        "rate": "Current 3-month Term SONIA reference rate"
+      },
+      "status": 422,
+      "seconds": 0.49,
+      "response": {
+        "error": "Use a US mortgage average, prime, EFFR, OBFR, overnight SOFR or 30/90/180-day SOFR average."
+      },
+      "started_utc": "2026-12-22T06:43:00.270071+00:00"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "family": "RESEARCH_SYNTHESIS",
+  "intent": "RESEARCH_SYNTHESIS_GENERAL",
+  "field": "brief",
+  "version": "RESEARCH_SYNTHESIS v1",
+  "network": "Ethereum Sepolia",
+  "registration": 1997,
+  "stage": "awaiting_compatible_material",
+  "as_of_utc": "2026-12-26",
+  "registry_url": "https://devnode.telegraphprotocol.com/api/wasm/1997",
+  "transaction_url": "https://sepolia.etherscan.io/tx/0x20bf96240723a51c3cf95715786427a5f810662b2691d28d91e2c68a723fd924",
+  "decision": "The registration was awaiting a seed epoch. The measured comparison uses the exported weights and the unchanged foundation.",
+  "artifact_url": "https://sanctions.eval.timidan.xyz/s2p2/adapters/RESEARCH_SYNTHESIS.safetensors",
+  "bytes": 3162928,
+  "sha256": "1dce0fc2d6682bd8ba89fefb04b130e315478d41000d224f530ea8af78a67e69",
+  "keccak256": "043365bbceaeda8e6c044561b43cc8f6d774f77bd3638e847606e820ad9f0fbe",
+  "endpoint": "https://sanctions.eval.timidan.xyz/s2p2/RESEARCH_SYNTHESIS/runnable",
+  "probe": {
+    "date_utc": "2026-12-23",
+    "method": "POST",
+    "request": {
+      "adapter_hash": "043365bbceaeda8e6c044561b43cc8f6d774f77bd3638e847606e820ad9f0fbe",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "input_root": "compute",
+      "batch": [
+        {
+          "tokens": [
+            1,
+            100,
+            200,
+            300,
+            2
+          ]
+        }
+      ]
+    },
+    "http": 200,
+    "response": {
+      "adapter_hash": "043365bbceaeda8e6c044561b43cc8f6d774f77bd3638e847606e820ad9f0fbe",
+      "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+      "input_root": "02ad91c5b653cec24c2bdd1ac584cf3c89d1ff7c3469cc98d1c07a1397201779",
+      "results": [
+        {
+          "score": 3216617254
+        }
+      ],
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4"
+    }
+  },
+  "method_check": {
+    "date_utc": "2026-12-26",
+    "method": "GET",
+    "http": 405,
+    "response": {
+      "error": "POST a batch request"
+    }
+  },
+  "held_out": {
+    "total": 208,
+    "foundation_correct": 151,
+    "adapter_correct": 200
+  },
+  "public_illustration": {
+    "prompt": "How many distinct farms are covered across the two district studies?",
+    "reference": "The east survey lists 36 farms. The west survey lists 29. The register links eight farms across the lists and finds no further repeats. Both surveys count each covered farm once.",
+    "chosen": "Together the studies cover 57 farms.",
+    "rejected": "Together the studies cover 65 farms."
+  },
+  "field_role": "processed",
+  "format_version": 3,
+  "schema_url": "https://devnode.telegraphprotocol.com/engine/v1/intents/RESEARCH_SYNTHESIS_GENERAL",
+  "replay_sample_sha256": "55537a797fc54187ab4857eba9e7d4d82f3101530d64917cfc20da8f6466cd35"
+}

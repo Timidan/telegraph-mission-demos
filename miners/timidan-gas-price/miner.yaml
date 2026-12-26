@@ -1,0 +1,45 @@
+version: '1'
+kind: miner
+slug: timidan-gas-price
+protocol: generic
+name: Execution gas price
+description: Read the current node gas price suggestion in Gwei on Ethereum, Arbitrum
+  One, Base or Polygon PoS.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /gas-price
+  external_path: /s2p2/miners/gas-price
+  method: POST
+  description: Read the current node gas price suggestion in Gwei on Ethereum, Arbitrum
+    One, Base or Polygon PoS.
+  intents:
+  - GAS_PRICE_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: chain
+        type: string
+        description: Blockchain network, e.g. ethereum
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: gas_price_gwei
+  supported_intents:
+  - GAS_PRICE_GENERAL
+intent_mapping:
+  GAS_PRICE_GENERAL:
+    endpoint: /gas-price
+    input:
+      chain:
+        from: chain
+    output:
+      chain:
+        path: chain
+      gas_price_gwei:
+        path: gas_price_gwei
+      as_of:
+        path: as_of
+errors:
+  message_path: error

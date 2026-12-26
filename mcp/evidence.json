@@ -1,0 +1,816 @@
+{
+  "summary": {
+    "client": "mission-crosschecks 1.0.0",
+    "server": "Telegraph MCP 2.4.3",
+    "network": "Ethereum Sepolia",
+    "chainId": 11155111,
+    "node": "https://devnode.telegraphprotocol.com",
+    "tool": "telegraph_ask_miner",
+    "routing": "direct",
+    "payment": "test escrow",
+    "utcDates": [
+      "2026-12-19"
+    ],
+    "attempts": 25,
+    "matchedReceipts": 22,
+    "providers": 21,
+    "intents": 20,
+    "totalCostTestUsdc": 0.22,
+    "outcomes": {
+      "answered": 10,
+      "disputed": 1,
+      "partial": 6,
+      "unanswered": 3,
+      "provider-error": 2
+    }
+  },
+  "examples": [
+    {
+      "id": "order",
+      "title": "A purchase order for USD 80",
+      "at": "2026-12-19T15:02:48.581Z",
+      "missionSlugs": [
+        "business-commerce"
+      ],
+      "intent": "PURCHASE_ORDER_VERIFY_GENERAL",
+      "miner": "tradewire-purchase-order-verify",
+      "minerId": 4493,
+      "question": "Does illustrative order PO-42 match the stated supplier and amount of USD 80? Lake Example Ltd. Register row PO-42 | Lake Example Ltd | approved | USD 80.",
+      "params": {
+        "po_number": "PO-42",
+        "vendor": "Lake Example Ltd. Register row PO-42 | Lake Example Ltd | approved | USD 80."
+      },
+      "result": "The service verified PO-42 against Lake Example Ltd and USD 80.",
+      "limitation": "This illustrative register tests agreement with supplied data.",
+      "outcome": "answered",
+      "receiptHash": "0x47658fd2e7d539241ef6bc73898bfef582510ff3948baa1fc8b2d0c63bc7e8f5",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x47658fd2e7d539241ef6bc73898bfef582510ff3948baa1fc8b2d0c63bc7e8f5",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called tradewire-purchase-order-verify (#4493) directly for PURCHASE_ORDER_VERIFY_GENERAL.\n\nDoes illustrative order PO-42 match the stated supplier and amount of USD 80? Lake Example Ltd. Register row PO-42 | Lake Example Ltd | approved | USD 80.\n\nThe service verified PO-42 against Lake Example Ltd and USD 80. This illustrative register tests agreement with supplied data.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x47658fd2e7d539241ef6bc73898bfef582510ff3948baa1fc8b2d0c63bc7e8f5"
+      }
+    },
+    {
+      "id": "invoice",
+      "title": "The missing cable reel",
+      "at": "2026-12-19T15:02:22.349Z",
+      "missionSlugs": [
+        "business-commerce"
+      ],
+      "intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+      "miner": "tally",
+      "minerId": 6402,
+      "question": "Reconcile this illustrative three-way match. Invoice INV-42 in USD. 10 cable reels at 8 each, total 80. PO-42 in USD. 10 cable reels at 8 each. Received 9 cable reels. Posted invoice INV-42 USD 80.",
+      "params": {
+        "invoice": "Invoice INV-42 in USD. 10 cable reels at 8 each, total 80.",
+        "ledger": "PO-42 in USD. 10 cable reels at 8 each. Received 9 cable reels. Posted invoice INV-42 USD 80."
+      },
+      "result": "The service marked the USD 80 invoice reconciled with zero discrepancy.",
+      "limitation": "Only nine of ten reels arrived. The totals agree despite one missing unit.",
+      "outcome": "disputed",
+      "receiptHash": "0x05fbfc9cfaeab232bbf64725c3bb2db203de4b51ca216b4871b83f04b11bc19e",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x05fbfc9cfaeab232bbf64725c3bb2db203de4b51ca216b4871b83f04b11bc19e",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {}
+    },
+    {
+      "id": "window",
+      "title": "A delivery estimate for Denver",
+      "at": "2026-12-19T15:01:27.620Z",
+      "missionSlugs": [
+        "consumer-platform",
+        "consumer-automation",
+        "business-commerce"
+      ],
+      "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+      "miner": "zk-ship-window",
+      "minerId": 5056,
+      "question": "What is the published upper bound in business days for UPS 3 Day Select from Chicago, IL to Denver, CO?",
+      "params": {
+        "carrier": "UPS 3 Day Select",
+        "route": "Chicago, IL to Denver, CO"
+      },
+      "result": "UPS 3 Day Select returned an upper bound of three business days.",
+      "limitation": "The response marks the result as an estimate. It gives no earliest arrival.",
+      "outcome": "answered",
+      "receiptHash": "0xcfd376aefccff93589f6078bbb2188fd829c14dc64cc100f716751dc226832be",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xcfd376aefccff93589f6078bbb2188fd829c14dc64cc100f716751dc226832be",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-ship-window (#5056) directly for DELIVERY_WINDOW_VERIFY_GENERAL.\n\nWhat is the published upper bound in business days for UPS 3 Day Select from Chicago, IL to Denver, CO?\n\nUPS 3 Day Select returned an upper bound of three business days. The response marks the result as an estimate. It gives no earliest arrival.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xcfd376aefccff93589f6078bbb2188fd829c14dc64cc100f716751dc226832be"
+      }
+    },
+    {
+      "id": "shipping",
+      "title": "A parcel from Paris to Berlin",
+      "at": "2026-12-19T15:00:27.833Z",
+      "missionSlugs": [
+        "resources-and-agriculture",
+        "commodities",
+        "personal-agent",
+        "business-commerce"
+      ],
+      "intent": "SHIP_RATE_ETA_GENERAL",
+      "miner": "zk-shiptariff",
+      "minerId": 4898,
+      "question": "Quote a 2026 La Poste prepaid parcel from Paris, France to Berlin, Germany, 1.2 kg, contents fit a Boite M. Give service, currency, price and indicative transit days.",
+      "params": {
+        "origin": "Paris, France",
+        "destination": "Berlin, Germany",
+        "weight_kg": 1.2
+      },
+      "result": "La Poste Colissimo Boîte M was quoted at EUR 22.49 with five transit days.",
+      "limitation": "The service named a 3 kg box for the 1.2 kg parcel. The quote applies to that packaging.",
+      "outcome": "answered",
+      "receiptHash": "0x7f5bb74b88d0f7fb3f1049634eee079fef7c6aa8b2796d0defd8694ff1bf3a72",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x7f5bb74b88d0f7fb3f1049634eee079fef7c6aa8b2796d0defd8694ff1bf3a72",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-shiptariff (#4898) directly for SHIP_RATE_ETA_GENERAL.\n\nQuote a 2026 La Poste prepaid parcel from Paris, France to Berlin, Germany, 1.2 kg, contents fit a Boite M. Give service, currency, price and indicative transit days.\n\nLa Poste Colissimo Boîte M was quoted at EUR 22.49 with five transit days. The service named a 3 kg box for the 1.2 kg parcel. The quote applies to that packaging.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x7f5bb74b88d0f7fb3f1049634eee079fef7c6aa8b2796d0defd8694ff1bf3a72"
+      }
+    },
+    {
+      "id": "stock-shopify",
+      "title": "A specific Arduino board",
+      "at": "2026-12-19T15:20:09.547Z",
+      "missionSlugs": [
+        "consumer-platform",
+        "consumer-automation",
+        "business-commerce"
+      ],
+      "intent": "SKU_IN_STOCK_GENERAL",
+      "miner": "sku-shopify-available",
+      "minerId": 2856,
+      "question": "Does the public Shopify feed at store.arduino.cc list variant_id 35453920903319 as available? This is Arduino Uno Rev3, SKU A000066.",
+      "params": {
+        "sku": "35453920903319",
+        "retailer": "store.arduino.cc"
+      },
+      "result": "The service reported SKU A000066 in stock at store.arduino.cc.",
+      "limitation": "The reply omitted the requested variant identifier and the available quantity.",
+      "outcome": "answered",
+      "receiptHash": "0xf13960670ebfa224db4500dd57fea3d8d578b470d5d139433dba1f2ef8d8f507",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xf13960670ebfa224db4500dd57fea3d8d578b470d5d139433dba1f2ef8d8f507",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called sku-shopify-available (#2856) directly for SKU_IN_STOCK_GENERAL.\n\nDoes the public Shopify feed at store.arduino.cc list variant_id 35453920903319 as available? This is Arduino Uno Rev3, SKU A000066.\n\nThe service reported SKU A000066 in stock at store.arduino.cc. The reply omitted the requested variant identifier and the available quantity.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xf13960670ebfa224db4500dd57fea3d8d578b470d5d139433dba1f2ef8d8f507"
+      }
+    },
+    {
+      "id": "papers",
+      "title": "Appointment reminders in PubMed",
+      "at": "2026-12-19T15:01:44.701Z",
+      "missionSlugs": [
+        "healthcare-life-sciences",
+        "science-engineering"
+      ],
+      "intent": "ACADEMIC_SEARCH_GENERAL",
+      "miner": "pubmed-paper-search",
+      "minerId": 6363,
+      "question": "Find three 2021–2025 PubMed papers on text message reminders for outpatient appointment attendance. Include DOIs.",
+      "params": {
+        "query": "Find three 2021–2025 papers on text message reminders for outpatient appointment attendance. Include DOIs."
+      },
+      "result": "The search found one 2021 colonoscopy reminder study, PMID 32803820, DOI 10.1111/jgh.15218.",
+      "limitation": "The request asked for three papers. The search terms included the word “three”.",
+      "outcome": "partial",
+      "receiptHash": "0xd06840a603d0b450d2f4447d9467c942907afc325fe4297f173ff23de4b71115",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xd06840a603d0b450d2f4447d9467c942907afc325fe4297f173ff23de4b71115",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called pubmed-paper-search (#6363) directly for ACADEMIC_SEARCH_GENERAL.\n\nFind three 2021–2025 PubMed papers on text message reminders for outpatient appointment attendance. Include DOIs.\n\nThe search found one 2021 colonoscopy reminder study, PMID 32803820, DOI 10.1111/jgh.15218. The request asked for three papers. The search terms included the word “three”.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xd06840a603d0b450d2f4447d9467c942907afc325fe4297f173ff23de4b71115"
+      }
+    },
+    {
+      "id": "extract",
+      "title": "A journal article from its DOI",
+      "at": "2026-12-19T14:59:41.894Z",
+      "missionSlugs": [
+        "business-commerce",
+        "healthcare-life-sciences",
+        "science-engineering"
+      ],
+      "intent": "CONTENT_EXTRACTION_GENERAL",
+      "miner": "zk-extract-g4",
+      "minerId": 4960,
+      "question": "Extract article title, journal and publication year from https://doi.org/10.1038/171737a0.",
+      "params": {
+        "content": "https://doi.org/10.1038/171737a0",
+        "fields": "article title, journal, publication year"
+      },
+      "result": "The returned title was “Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid”, published in Nature in 1953.",
+      "limitation": "This one public citation tests extraction of three bibliographic fields.",
+      "outcome": "answered",
+      "receiptHash": "0xa8e68d88f261a2e2883f1fac55f189dbe7851191d646f429845361cc1edf491a",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xa8e68d88f261a2e2883f1fac55f189dbe7851191d646f429845361cc1edf491a",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-extract-g4 (#4960) directly for CONTENT_EXTRACTION_GENERAL.\n\nExtract article title, journal and publication year from https://doi.org/10.1038/171737a0.\n\nThe returned title was “Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid”, published in Nature in 1953. This one public citation tests extraction of three bibliographic fields.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xa8e68d88f261a2e2883f1fac55f189dbe7851191d646f429845361cc1edf491a"
+      }
+    },
+    {
+      "id": "filings",
+      "title": "An annual report and its amendment",
+      "at": "2026-12-19T15:02:01.789Z",
+      "missionSlugs": [
+        "legal",
+        "asset-management",
+        "business-commerce"
+      ],
+      "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+      "miner": "filing-watch",
+      "minerId": 6490,
+      "question": "How many Form 10-K filings did Tesla, Inc. file with SEC EDGAR during calendar 2025? Include filing links.",
+      "params": {
+        "entity": "Tesla, Inc. 10-K",
+        "period": "2025"
+      },
+      "result": "The service counted one Tesla 10-K and linked the January 30 original and the April 30 amendment.",
+      "limitation": "A 10-K/A amends the original annual report. Counting both links as separate annual reports would double the total.",
+      "outcome": "answered",
+      "receiptHash": "0x1a3042c0400982b19e9423d8cf1d7464ba52737c1995a217b29294e665538691",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x1a3042c0400982b19e9423d8cf1d7464ba52737c1995a217b29294e665538691",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called filing-watch (#6490) directly for REGULATORY_FILING_MONITOR_GENERAL.\n\nHow many Form 10-K filings did Tesla, Inc. file with SEC EDGAR during calendar 2025? Include filing links.\n\nThe service counted one Tesla 10-K and linked the January 30 original and the April 30 amendment. A 10-K/A amends the original annual report. Counting both links as separate annual reports would double the total.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x1a3042c0400982b19e9423d8cf1d7464ba52737c1995a217b29294e665538691"
+      }
+    },
+    {
+      "id": "sanctions",
+      "title": "An exact organization match",
+      "at": "2026-12-19T15:02:07.994Z",
+      "missionSlugs": [
+        "exchange",
+        "stablecoin",
+        "institutional-markets",
+        "legal",
+        "conflict-intelligence",
+        "commodities",
+        "business-commerce"
+      ],
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "miner": "official-sanctions-check",
+      "minerId": 6482,
+      "question": "Look up the exact organization name BANK MELLI IRAN on the OFAC SDN list. Return the matched record and source.",
+      "params": {
+        "name": "BANK MELLI IRAN"
+      },
+      "result": "The service returned BANK MELLI IRAN, OFAC SDN record 25578, alongside related names.",
+      "limitation": "The exact record and aliases need separate treatment. This is a historical search result.",
+      "outcome": "answered",
+      "receiptHash": "0xe93c8137a7112cc9dcf985e10b2198687944888af9809ffd63f2e136fd5ae64a",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xe93c8137a7112cc9dcf985e10b2198687944888af9809ffd63f2e136fd5ae64a",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called official-sanctions-check (#6482) directly for SANCTIONS_SCREENING_MATCH_GENERAL.\n\nLook up the exact organization name BANK MELLI IRAN on the OFAC SDN list. Return the matched record and source.\n\nThe service returned BANK MELLI IRAN, OFAC SDN record 25578, alongside related names. The exact record and aliases need separate treatment. This is a historical search result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xe93c8137a7112cc9dcf985e10b2198687944888af9809ffd63f2e136fd5ae64a"
+      }
+    },
+    {
+      "id": "event",
+      "title": "A resolved prediction market",
+      "at": "2026-12-19T15:01:33.758Z",
+      "missionSlugs": [
+        "web3-defi"
+      ],
+      "intent": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+      "miner": "fourcast-sports-intelligence",
+      "minerId": 6309,
+      "question": "How did Polymarket market 253591, “Will Donald Trump win the 2024 US Presidential Election?”, settle? Cite the settlement record.",
+      "params": {
+        "event": "Will Donald Trump win the 2024 US Presidential Election?"
+      },
+      "result": "The service reported “Yes” and linked the Polymarket event page.",
+      "limitation": "The returned URL identifies the event. The saved answer does not include an on-chain settlement record.",
+      "outcome": "answered",
+      "receiptHash": "0x09431393743d991306ef40dded08070cf31414b87b5258bbd4d8df418b28197b",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x09431393743d991306ef40dded08070cf31414b87b5258bbd4d8df418b28197b",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called fourcast-sports-intelligence (#6309) directly for EVENT_OUTCOME_RESOLUTION_GENERAL.\n\nHow did Polymarket market 253591, “Will Donald Trump win the 2024 US Presidential Election?”, settle? Cite the settlement record.\n\nThe service reported “Yes” and linked the Polymarket event page. The returned URL identifies the event. The saved answer does not include an on-chain settlement record.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x09431393743d991306ef40dded08070cf31414b87b5258bbd4d8df418b28197b"
+      }
+    },
+    {
+      "id": "task",
+      "title": "A CSV with an invalid quantity",
+      "at": "2026-12-19T15:03:01.769Z",
+      "missionSlugs": [
+        "personal-agent",
+        "autonomous-systems",
+        "science-engineering"
+      ],
+      "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+      "miner": "assistwire-task-execution-quality",
+      "minerId": 4425,
+      "question": "Grade this test task. Return CSV with columns sku,qty and exactly two rows, each qty at least one.\nResult:\nsku,qty\nA,2\nB,0",
+      "params": {
+        "task": "Return CSV with columns sku,qty and exactly two rows, each qty at least one.",
+        "result": "sku,qty\nA,2\nB,0"
+      },
+      "result": "The service graded the output as partially satisfying the task and flagged the zero quantity in row B.",
+      "limitation": "The example checks one constraint in a two-row result.",
+      "outcome": "answered",
+      "receiptHash": "0x9c177d0692157cdacfeac677054e34a0e1bdc1c356f47ce8ff0ba4d65f011947",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x9c177d0692157cdacfeac677054e34a0e1bdc1c356f47ce8ff0ba4d65f011947",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called assistwire-task-execution-quality (#4425) directly for TASK_EXECUTION_QUALITY_GENERAL.\n\nGrade this test task. Return CSV with columns sku,qty and exactly two rows, each qty at least one.\nResult:\nsku,qty\nA,2\nB,0\n\nThe service graded the output as partially satisfying the task and flagged the zero quantity in row B. The example checks one constraint in a two-row result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x9c177d0692157cdacfeac677054e34a0e1bdc1c356f47ce8ff0ba4d65f011947"
+      }
+    },
+    {
+      "id": "tide",
+      "title": "A Seattle water level",
+      "at": "2026-12-19T15:01:36.934Z",
+      "missionSlugs": [
+        "resources-and-agriculture",
+        "autonomous-systems",
+        "mining-and-power",
+        "science-engineering"
+      ],
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "miner": "zk-sensor-coastal",
+      "minerId": 6040,
+      "question": "Read the latest Seattle NOAA CO-OPS 9447130 water level relative to MLLW, with time and units.",
+      "params": {
+        "sensor": "NOAA CO-OPS 9447130",
+        "metric": "water level MLLW"
+      },
+      "result": "NOAA station 9447130 returned 2.436 metres at 14:54 UTC on December 19, 2026.",
+      "limitation": "The result omits the requested MLLW vertical datum. A comparison needs a common reference.",
+      "outcome": "partial",
+      "receiptHash": "0x223bb326bd3ba8efb48a66cc67a270c9076756188ee3f65c9b9fddf7d012fcb3",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x223bb326bd3ba8efb48a66cc67a270c9076756188ee3f65c9b9fddf7d012fcb3",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-sensor-coastal (#6040) directly for SENSOR_TELEMETRY_VERIFY_GENERAL.\n\nRead the latest Seattle NOAA CO-OPS 9447130 water level relative to MLLW, with time and units.\n\nNOAA station 9447130 returned 2.436 metres at 14:54 UTC on December 19, 2026. The result omits the requested MLLW vertical datum. A comparison needs a common reference.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x223bb326bd3ba8efb48a66cc67a270c9076756188ee3f65c9b9fddf7d012fcb3"
+      }
+    },
+    {
+      "id": "travel",
+      "title": "Departure delays at Charlotte",
+      "at": "2026-12-19T15:04:13.067Z",
+      "missionSlugs": [
+        "consumer-automation"
+      ],
+      "intent": "TRAVEL_DISRUPTION_GENERAL",
+      "miner": "zk-travel-nas",
+      "minerId": 5044,
+      "question": "Does FAA NAS report an active departure delay at Charlotte Douglas International Airport (CLT)? Include report time.",
+      "params": {
+        "route_or_flight": "CLT"
+      },
+      "result": "The response reported a 31–45 minute departure delay at CLT due to snow or ice.",
+      "limitation": "The answer supplied a range in the reason field and omitted the requested report time.",
+      "outcome": "partial",
+      "receiptHash": "0xccfb95b7dd3136443a929f8aa023c0537ffe99256dead6d26973c314f11edb17",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xccfb95b7dd3136443a929f8aa023c0537ffe99256dead6d26973c314f11edb17",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-travel-nas (#5044) directly for TRAVEL_DISRUPTION_GENERAL.\n\nDoes FAA NAS report an active departure delay at Charlotte Douglas International Airport (CLT)? Include report time.\n\nThe response reported a 31–45 minute departure delay at CLT due to snow or ice. The answer supplied a range in the reason field and omitted the requested report time.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xccfb95b7dd3136443a929f8aa023c0537ffe99256dead6d26973c314f11edb17"
+      }
+    },
+    {
+      "id": "weather",
+      "title": "A New York high-temperature forecast",
+      "at": "2026-12-19T15:02:12.206Z",
+      "missionSlugs": [
+        "conflict-intelligence",
+        "resources-and-agriculture",
+        "commodities",
+        "autonomous-systems",
+        "mining-and-power"
+      ],
+      "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+      "miner": "zk-wxobs",
+      "minerId": 4929,
+      "question": "Check a test forecast of a 30 Celsius high for New York on 2025-07-15. Return observed high, low, precipitation and station or dataset.",
+      "params": {
+        "location": "New York",
+        "date": "2025-07-15"
+      },
+      "result": "The response reported a high of 28.7 °C, a low of 22.6 °C and 1.9 mm of precipitation.",
+      "limitation": "The response omits the station and dataset. The reported high is 1.3 °C below the test forecast.",
+      "outcome": "partial",
+      "receiptHash": "0x90b56de4683dca591c9a683a5b0b4d9c684adb8b4dc31af65d3e845b16a3a766",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x90b56de4683dca591c9a683a5b0b4d9c684adb8b4dc31af65d3e845b16a3a766",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-wxobs (#4929) directly for WEATHER_FORECAST_VERIFY_GENERAL.\n\nCheck a test forecast of a 30 Celsius high for New York on 2025-07-15. Return observed high, low, precipitation and station or dataset.\n\nThe response reported a high of 28.7 °C, a low of 22.6 °C and 1.9 mm of precipitation. The response omits the station and dataset. The reported high is 1.3 °C below the test forecast.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x90b56de4683dca591c9a683a5b0b4d9c684adb8b4dc31af65d3e845b16a3a766"
+      }
+    },
+    {
+      "id": "company",
+      "title": "Apple headquarters and legal identity",
+      "at": "2026-12-19T15:02:06.963Z",
+      "missionSlugs": [
+        "institutional-markets",
+        "personal-agent",
+        "business-commerce"
+      ],
+      "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+      "miner": "counterproof-b2b-enrich",
+      "minerId": 5300,
+      "question": "Check the registered legal name, LEI and headquarters of Apple Inc. using GLEIF.",
+      "params": {
+        "company": "Apple Inc."
+      },
+      "result": "The service reported Cupertino, California, and 167,000 employees.",
+      "limitation": "The legal name and LEI were missing, so this result cannot resolve the legal entity.",
+      "outcome": "partial",
+      "receiptHash": "0x9ec8470039a57cdf3a2c6e6cbe7a682f411d7c01706aefb10207c4375324e970",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x9ec8470039a57cdf3a2c6e6cbe7a682f411d7c01706aefb10207c4375324e970",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called counterproof-b2b-enrich (#5300) directly for B2B_IDENTITY_ENRICHMENT_GENERAL.\n\nCheck the registered legal name, LEI and headquarters of Apple Inc. using GLEIF.\n\nThe service reported Cupertino, California, and 167,000 employees. The legal name and LEI were missing, so this result cannot resolve the legal entity.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x9ec8470039a57cdf3a2c6e6cbe7a682f411d7c01706aefb10207c4375324e970"
+      }
+    },
+    {
+      "id": "contract",
+      "title": "A late contract payment",
+      "at": "2026-12-19T15:02:15.162Z",
+      "missionSlugs": [
+        "legal",
+        "business-commerce"
+      ],
+      "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+      "miner": "sensei-contract-audit",
+      "minerId": 6351,
+      "question": "Which obligation was late, and by how many days? Example contract. Supplier must deliver by 2026-10-01. Client must pay USD 250 within 5 calendar days after delivery. Delivered 2026-10-01. Paid 2026-10-07.",
+      "params": {
+        "contract": "Example contract. Supplier must deliver by 2026-10-01. Client must pay USD 250 within 5 calendar days after delivery. Delivered 2026-10-01. Paid 2026-10-07."
+      },
+      "result": "The service identified delivery and payment obligations and returned “Unclear”.",
+      "limitation": "The example gives five days from October 1. The October 7 payment was one day late.",
+      "outcome": "partial",
+      "receiptHash": "0x1901c145a2727384366c6af9c022cc13c33c70377fb1e8d52eaae0aa5892241f",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x1901c145a2727384366c6af9c022cc13c33c70377fb1e8d52eaae0aa5892241f",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called sensei-contract-audit (#6351) directly for CONTRACT_OBLIGATION_AUDIT_GENERAL.\n\nWhich obligation was late, and by how many days? Example contract. Supplier must deliver by 2026-10-01. Client must pay USD 250 within 5 calendar days after delivery. Delivered 2026-10-01. Paid 2026-10-07.\n\nThe service identified delivery and payment obligations and returned “Unclear”. The example gives five days from October 1. The October 7 payment was one day late.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x1901c145a2727384366c6af9c022cc13c33c70377fb1e8d52eaae0aa5892241f"
+      }
+    },
+    {
+      "id": "knowledge-scope",
+      "title": "Who supplies answers and who ranks them?",
+      "at": "2026-12-19T15:07:02.900Z",
+      "missionSlugs": [],
+      "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+      "miner": "assistwire-telegraph-knowledge",
+      "minerId": 4426,
+      "question": "What is the role of an evaluator adapter versus a miner in Telegraph?",
+      "params": {
+        "question": "What is the role of an evaluator adapter versus a miner in Telegraph?"
+      },
+      "result": "The provider described miners as supplying intelligence and evaluators as measuring its quality for ranking.",
+      "limitation": "This describes protocol roles. It does not verify a specific adapter.",
+      "outcome": "answered",
+      "receiptHash": "0xbeba2f52b2fa500ac914b372ef062ecd6576d721fc580271c771d2b31c9388c7",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xbeba2f52b2fa500ac914b372ef062ecd6576d721fc580271c771d2b31c9388c7",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {
+        "mcp": "On December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called assistwire-telegraph-knowledge (#4426) directly for TELEGRAPH_KNOWLEDGE_GENERAL.\n\nWhat is the role of an evaluator adapter versus a miner in Telegraph?\n\nThe provider described miners as supplying intelligence and evaluators as measuring its quality for ranking. This describes protocol roles. It does not verify a specific adapter.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xbeba2f52b2fa500ac914b372ef062ecd6576d721fc580271c771d2b31c9388c7"
+      }
+    },
+    {
+      "id": "purchase",
+      "title": "A fictional receipt with a short total",
+      "at": "2026-12-19T15:02:53.374Z",
+      "missionSlugs": [
+        "consumer-automation"
+      ],
+      "intent": "COMMERCE_PURCHASE_VERIFY_GENERAL",
+      "miner": "tradewire-commerce-purchase-verify",
+      "minerId": 4489,
+      "question": "Check internal consistency only for fictional receipt R-42 from Example Cable Supply. It lists 10 reels at USD 8 each, no tax or discount, and a paid total of USD 72.",
+      "params": {
+        "order_id": "R-42",
+        "merchant": "Example Cable Supply"
+      },
+      "result": "The response marked the check unknown and left the amount empty.",
+      "limitation": "Ten reels at USD 8 each total USD 80. The stated USD 72 is short by USD 8.",
+      "outcome": "unanswered",
+      "receiptHash": "0xf39d73c75db6c1f13fb8a5c2d12316623025b5742bca4f4c37c0bfe4a195c819",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xf39d73c75db6c1f13fb8a5c2d12316623025b5742bca4f4c37c0bfe4a195c819",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {}
+    },
+    {
+      "id": "coverage",
+      "title": "Japan Post coverage in Tokyo",
+      "at": "2026-12-19T15:01:23.667Z",
+      "missionSlugs": [
+        "business-commerce"
+      ],
+      "intent": "CARRIER_SERVICEABILITY_GENERAL",
+      "miner": "zk-carr-postal",
+      "minerId": 6107,
+      "question": "Does Japan Post have published domestic postal coverage for 100-0005 in Tokyo, Japan?",
+      "params": {
+        "carrier": "Japan Post",
+        "area": "100-0005, Tokyo, Japan"
+      },
+      "result": "The service echoed the carrier and postal area and returned no serviceability decision.",
+      "limitation": "The saved result cannot establish delivery coverage.",
+      "outcome": "unanswered",
+      "receiptHash": "0x1fb85335330e1d9d2e7a31708178bb5f20ed675f66b213acbcca6336185fc9bf",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x1fb85335330e1d9d2e7a31708178bb5f20ed675f66b213acbcca6336185fc9bf",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {}
+    },
+    {
+      "id": "knowledge",
+      "title": "Why a miner has yet to activate",
+      "at": "2026-12-19T15:04:17.360Z",
+      "missionSlugs": [],
+      "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+      "miner": "assistwire-telegraph-knowledge",
+      "minerId": 4426,
+      "question": "How do I check why a registered Telegraph miner has not yet activated? Provide the validation URL and pass criteria.",
+      "params": {
+        "question": "How do I check why a registered Telegraph miner has not yet activated?"
+      },
+      "result": "The provider reported that its licensed source snapshot contained no verified answer.",
+      "limitation": "The result includes neither a validation URL nor pass criteria.",
+      "outcome": "unanswered",
+      "receiptHash": "0xa9c6a95038a284364992934ccb8dee94bb832e9803a35a5671627f5cea3760a4",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xa9c6a95038a284364992934ccb8dee94bb832e9803a35a5671627f5cea3760a4",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {}
+    },
+    {
+      "id": "fidelity",
+      "title": "Two swapped citations",
+      "at": "2026-12-19T15:03:06.643Z",
+      "missionSlugs": [
+        "model-economy"
+      ],
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "assistwire-llm-output-evaluation",
+      "minerId": 4424,
+      "question": "Check the citation fidelity of this example. Task: State the received and invoiced quantities with correct citations. [1] Nine reels were received. [2] Ten reels were invoiced. Output: Nine reels were received [2] and ten reels were invoiced [1].",
+      "params": {
+        "task": "State the received and invoiced quantities with correct citations. [1] Nine reels were received. [2] Ten reels were invoiced.",
+        "output": "Nine reels were received [2] and ten reels were invoiced [1]."
+      },
+      "result": "The response contained HTTP 402 from the model provider and no rating.",
+      "limitation": "The citations were swapped in the input. The service returned no judgment.",
+      "outcome": "provider-error",
+      "receiptHash": "0x780180ccd98a6ec59939bac3e0e20c17b95cc8fde8f79e0043de492a4250beb4",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x780180ccd98a6ec59939bac3e0e20c17b95cc8fde8f79e0043de492a4250beb4",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {}
+    },
+    {
+      "id": "claim-audit",
+      "title": "Checking source numbers with a second service",
+      "at": "2026-12-19T15:07:06.014Z",
+      "missionSlugs": [
+        "model-economy"
+      ],
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "zk-llm-general",
+      "minerId": 4880,
+      "question": "Identify exactly which source number supports each quantity. Compare to the given citations. State the received and invoiced quantities with correct citations. [1] Nine reels were received. [2] Ten reels were invoiced. Proposed response: Nine reels were received [2] and ten reels were invoiced [1].",
+      "params": {
+        "task": "State the received and invoiced quantities with correct citations. [1] Nine reels were received. [2] Ten reels were invoiced.",
+        "output": "Nine reels were received [2] and ten reels were invoiced [1]."
+      },
+      "result": "The response reported HTTP 402 and an unavailable model.",
+      "limitation": "The service returned no mapping between the two quantities and their sources.",
+      "outcome": "provider-error",
+      "receiptHash": "0xb8ee47c40bb7a7119fb618ee30eac7c5ec909bb1007da4c4d889f59e86cba3a3",
+      "receiptUrl": "https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xb8ee47c40bb7a7119fb618ee30eac7c5ec909bb1007da4c4d889f59e86cba3a3",
+      "epoch": 227,
+      "costTestUsdc": 0.01,
+      "details": {}
+    }
+  ],
+  "missions": {
+    "exchange": {
+      "name": "Exchange",
+      "exampleId": "sanctions",
+      "scope": "A transfer review needs to distinguish the exact organization from nearby names.",
+      "issue": 189,
+      "basis": "catalog",
+      "details": {
+        "mcp": "A transfer review needs to distinguish the exact organization from nearby names.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called official-sanctions-check (#6482) directly for SANCTIONS_SCREENING_MATCH_GENERAL.\n\nLook up the exact organization name BANK MELLI IRAN on the OFAC SDN list. Return the matched record and source.\n\nThe service returned BANK MELLI IRAN, OFAC SDN record 25578, alongside related names. The exact record and aliases need separate treatment. This is a historical search result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xe93c8137a7112cc9dcf985e10b2198687944888af9809ffd63f2e136fd5ae64a"
+      }
+    },
+    "stablecoin": {
+      "name": "Stablecoin",
+      "exampleId": "sanctions",
+      "scope": "A stablecoin payout screen can use the exact entity identifier when flagging a beneficiary for review.",
+      "issue": 190,
+      "basis": "catalog",
+      "details": {
+        "mcp": "A stablecoin payout screen can use the exact entity identifier when flagging a beneficiary for review.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called official-sanctions-check (#6482) directly for SANCTIONS_SCREENING_MATCH_GENERAL.\n\nLook up the exact organization name BANK MELLI IRAN on the OFAC SDN list. Return the matched record and source.\n\nThe service returned BANK MELLI IRAN, OFAC SDN record 25578, alongside related names. The exact record and aliases need separate treatment. This is a historical search result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xe93c8137a7112cc9dcf985e10b2198687944888af9809ffd63f2e136fd5ae64a"
+      }
+    },
+    "institutional-markets": {
+      "name": "Institutional Markets",
+      "exampleId": "sanctions",
+      "scope": "A counterparty screen needs an identifier that can be checked against the source list.",
+      "issue": 191,
+      "basis": "catalog",
+      "details": {
+        "mcp": "A counterparty screen needs an identifier that can be checked against the source list.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called official-sanctions-check (#6482) directly for SANCTIONS_SCREENING_MATCH_GENERAL.\n\nLook up the exact organization name BANK MELLI IRAN on the OFAC SDN list. Return the matched record and source.\n\nThe service returned BANK MELLI IRAN, OFAC SDN record 25578, alongside related names. The exact record and aliases need separate treatment. This is a historical search result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xe93c8137a7112cc9dcf985e10b2198687944888af9809ffd63f2e136fd5ae64a"
+      }
+    },
+    "legal": {
+      "name": "Legal",
+      "exampleId": "filings",
+      "scope": "A filing review needs to distinguish the original report from its amendment.",
+      "issue": 192,
+      "basis": "catalog",
+      "details": {
+        "mcp": "A filing review needs to distinguish the original report from its amendment.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called filing-watch (#6490) directly for REGULATORY_FILING_MONITOR_GENERAL.\n\nHow many Form 10-K filings did Tesla, Inc. file with SEC EDGAR during calendar 2025? Include filing links.\n\nThe service counted one Tesla 10-K and linked the January 30 original and the April 30 amendment. A 10-K/A amends the original annual report. Counting both links as separate annual reports would double the total.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x1a3042c0400982b19e9423d8cf1d7464ba52737c1995a217b29294e665538691"
+      }
+    },
+    "conflict-intelligence": {
+      "name": "Conflict Intelligence",
+      "exampleId": "sanctions",
+      "scope": "Monitoring a listed organization requires matching the specific entity across similar names.",
+      "issue": 193,
+      "basis": "catalog",
+      "details": {
+        "mcp": "Monitoring a listed organization requires matching the specific entity across similar names.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called official-sanctions-check (#6482) directly for SANCTIONS_SCREENING_MATCH_GENERAL.\n\nLook up the exact organization name BANK MELLI IRAN on the OFAC SDN list. Return the matched record and source.\n\nThe service returned BANK MELLI IRAN, OFAC SDN record 25578, alongside related names. The exact record and aliases need separate treatment. This is a historical search result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xe93c8137a7112cc9dcf985e10b2198687944888af9809ffd63f2e136fd5ae64a"
+      }
+    },
+    "resources-and-agriculture": {
+      "name": "Resources & Agriculture",
+      "exampleId": "weather",
+      "scope": "A forecast comparison for agricultural operations needs the observation location and source.",
+      "issue": 194,
+      "basis": "catalog",
+      "details": {
+        "mcp": "A forecast comparison for agricultural operations needs the observation location and source.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-wxobs (#4929) directly for WEATHER_FORECAST_VERIFY_GENERAL.\n\nCheck a test forecast of a 30 Celsius high for New York on 2025-07-15. Return observed high, low, precipitation and station or dataset.\n\nThe response reported a high of 28.7 °C, a low of 22.6 °C and 1.9 mm of precipitation. The response omits the station and dataset. The reported high is 1.3 °C below the test forecast.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x90b56de4683dca591c9a683a5b0b4d9c684adb8b4dc31af65d3e845b16a3a766"
+      }
+    },
+    "consumer-platform": {
+      "name": "Consumer Platform",
+      "exampleId": "stock-shopify",
+      "scope": "A storefront availability check needs to identify the requested variant.",
+      "issue": 195,
+      "basis": "catalog",
+      "details": {
+        "mcp": "A storefront availability check needs to identify the requested variant.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called sku-shopify-available (#2856) directly for SKU_IN_STOCK_GENERAL.\n\nDoes the public Shopify feed at store.arduino.cc list variant_id 35453920903319 as available? This is Arduino Uno Rev3, SKU A000066.\n\nThe service reported SKU A000066 in stock at store.arduino.cc. The reply omitted the requested variant identifier and the available quantity.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xf13960670ebfa224db4500dd57fea3d8d578b470d5d139433dba1f2ef8d8f507"
+      }
+    },
+    "commodities": {
+      "name": "Commodities",
+      "exampleId": "sanctions",
+      "scope": "Trade counterparty review needs an exact bank match before a commodity payment is cleared.",
+      "issue": 196,
+      "basis": "catalog",
+      "details": {
+        "mcp": "Trade counterparty review needs an exact bank match before a commodity payment is cleared.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called official-sanctions-check (#6482) directly for SANCTIONS_SCREENING_MATCH_GENERAL.\n\nLook up the exact organization name BANK MELLI IRAN on the OFAC SDN list. Return the matched record and source.\n\nThe service returned BANK MELLI IRAN, OFAC SDN record 25578, alongside related names. The exact record and aliases need separate treatment. This is a historical search result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xe93c8137a7112cc9dcf985e10b2198687944888af9809ffd63f2e136fd5ae64a"
+      }
+    },
+    "personal-agent": {
+      "name": "Personal Agent",
+      "exampleId": "task",
+      "scope": "An agent checking a completed export needs to catch a single invalid row.",
+      "issue": 197,
+      "basis": "catalog",
+      "details": {
+        "mcp": "An agent checking a completed export needs to catch a single invalid row.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called assistwire-task-execution-quality (#4425) directly for TASK_EXECUTION_QUALITY_GENERAL.\n\nGrade this test task. Return CSV with columns sku,qty and exactly two rows, each qty at least one.\nResult:\nsku,qty\nA,2\nB,0\n\nThe service graded the output as partially satisfying the task and flagged the zero quantity in row B. The example checks one constraint in a two-row result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x9c177d0692157cdacfeac677054e34a0e1bdc1c356f47ce8ff0ba4d65f011947"
+      }
+    },
+    "model-economy": {
+      "name": "Model Economy",
+      "exampleId": "task",
+      "scope": "A model output can preserve the requested structure while violating a numeric constraint.",
+      "issue": 198,
+      "basis": "related task",
+      "details": {
+        "mcp": "A model output can preserve the requested structure while violating a numeric constraint.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called assistwire-task-execution-quality (#4425) directly for TASK_EXECUTION_QUALITY_GENERAL.\n\nGrade this test task. Return CSV with columns sku,qty and exactly two rows, each qty at least one.\nResult:\nsku,qty\nA,2\nB,0\n\nThe service graded the output as partially satisfying the task and flagged the zero quantity in row B. The example checks one constraint in a two-row result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x9c177d0692157cdacfeac677054e34a0e1bdc1c356f47ce8ff0ba4d65f011947"
+      }
+    },
+    "autonomous-systems": {
+      "name": "Autonomous Systems",
+      "exampleId": "task",
+      "scope": "An automated inventory workflow needs to reject invalid quantities before accepting a file.",
+      "issue": 199,
+      "basis": "catalog",
+      "details": {
+        "mcp": "An automated inventory workflow needs to reject invalid quantities before accepting a file.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called assistwire-task-execution-quality (#4425) directly for TASK_EXECUTION_QUALITY_GENERAL.\n\nGrade this test task. Return CSV with columns sku,qty and exactly two rows, each qty at least one.\nResult:\nsku,qty\nA,2\nB,0\n\nThe service graded the output as partially satisfying the task and flagged the zero quantity in row B. The example checks one constraint in a two-row result.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x9c177d0692157cdacfeac677054e34a0e1bdc1c356f47ce8ff0ba4d65f011947"
+      }
+    },
+    "mining-and-power": {
+      "name": "Mining & Power",
+      "exampleId": "weather",
+      "scope": "Checking a temperature forecast against observations can inform cooling demand estimates.",
+      "issue": 200,
+      "basis": "catalog",
+      "details": {
+        "mcp": "Checking a temperature forecast against observations can inform cooling demand estimates.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-wxobs (#4929) directly for WEATHER_FORECAST_VERIFY_GENERAL.\n\nCheck a test forecast of a 30 Celsius high for New York on 2025-07-15. Return observed high, low, precipitation and station or dataset.\n\nThe response reported a high of 28.7 °C, a low of 22.6 °C and 1.9 mm of precipitation. The response omits the station and dataset. The reported high is 1.3 °C below the test forecast.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x90b56de4683dca591c9a683a5b0b4d9c684adb8b4dc31af65d3e845b16a3a766"
+      }
+    },
+    "asset-management": {
+      "name": "Asset Management",
+      "exampleId": "filings",
+      "scope": "A research analyst needs to distinguish amendments from new annual reports.",
+      "issue": 201,
+      "basis": "catalog",
+      "details": {
+        "mcp": "A research analyst needs to distinguish amendments from new annual reports.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called filing-watch (#6490) directly for REGULATORY_FILING_MONITOR_GENERAL.\n\nHow many Form 10-K filings did Tesla, Inc. file with SEC EDGAR during calendar 2025? Include filing links.\n\nThe service counted one Tesla 10-K and linked the January 30 original and the April 30 amendment. A 10-K/A amends the original annual report. Counting both links as separate annual reports would double the total.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x1a3042c0400982b19e9423d8cf1d7464ba52737c1995a217b29294e665538691"
+      }
+    },
+    "web3-defi": {
+      "name": "Web3 Native & DeFi",
+      "exampleId": "event",
+      "scope": "A market outcome check needs a resolution and a source for the named event.",
+      "issue": 202,
+      "basis": "catalog",
+      "details": {
+        "mcp": "A market outcome check needs a resolution and a source for the named event.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called fourcast-sports-intelligence (#6309) directly for EVENT_OUTCOME_RESOLUTION_GENERAL.\n\nHow did Polymarket market 253591, “Will Donald Trump win the 2024 US Presidential Election?”, settle? Cite the settlement record.\n\nThe service reported “Yes” and linked the Polymarket event page. The returned URL identifies the event. The saved answer does not include an on-chain settlement record.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x09431393743d991306ef40dded08070cf31414b87b5258bbd4d8df418b28197b"
+      }
+    },
+    "consumer-automation": {
+      "name": "Consumer Automation",
+      "exampleId": "window",
+      "scope": "A delivery reminder needs a service-specific upper bound.",
+      "issue": 203,
+      "basis": "catalog",
+      "details": {
+        "mcp": "A delivery reminder needs a service-specific upper bound.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-ship-window (#5056) directly for DELIVERY_WINDOW_VERIFY_GENERAL.\n\nWhat is the published upper bound in business days for UPS 3 Day Select from Chicago, IL to Denver, CO?\n\nUPS 3 Day Select returned an upper bound of three business days. The response marks the result as an estimate. It gives no earliest arrival.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xcfd376aefccff93589f6078bbb2188fd829c14dc64cc100f716751dc226832be"
+      }
+    },
+    "business-commerce": {
+      "name": "Business & Commerce",
+      "exampleId": "order",
+      "scope": "The order check matches a supplier and amount to the purchasing register.",
+      "issue": 266,
+      "basis": "catalog",
+      "details": {
+        "mcp": "The order check matches a supplier and amount to the purchasing register.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called tradewire-purchase-order-verify (#4493) directly for PURCHASE_ORDER_VERIFY_GENERAL.\n\nDoes illustrative order PO-42 match the stated supplier and amount of USD 80? Lake Example Ltd. Register row PO-42 | Lake Example Ltd | approved | USD 80.\n\nThe service verified PO-42 against Lake Example Ltd and USD 80. This illustrative register tests agreement with supplied data.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0x47658fd2e7d539241ef6bc73898bfef582510ff3948baa1fc8b2d0c63bc7e8f5"
+      }
+    },
+    "healthcare-life-sciences": {
+      "name": "Healthcare & Life Sciences",
+      "exampleId": "papers",
+      "scope": "The search connects an appointment reminder question to a traceable clinical study.",
+      "issue": 267,
+      "basis": "catalog",
+      "details": {
+        "mcp": "The search connects an appointment reminder question to a traceable clinical study.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called pubmed-paper-search (#6363) directly for ACADEMIC_SEARCH_GENERAL.\n\nFind three 2021–2025 PubMed papers on text message reminders for outpatient appointment attendance. Include DOIs.\n\nThe search found one 2021 colonoscopy reminder study, PMID 32803820, DOI 10.1111/jgh.15218. The request asked for three papers. The search terms included the word “three”.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xd06840a603d0b450d2f4447d9467c942907afc325fe4297f173ff23de4b71115"
+      }
+    },
+    "science-engineering": {
+      "name": "Science & Engineering",
+      "exampleId": "extract",
+      "scope": "The extraction converts a DOI into a title, journal and year.",
+      "issue": 268,
+      "basis": "catalog",
+      "details": {
+        "mcp": "The extraction converts a DOI into a title, journal and year.\n\nOn December 19, 2026, mission-crosschecks 1.0.0 used Telegraph MCP 2.4.3 on Ethereum Sepolia (11155111). telegraph_ask_miner called zk-extract-g4 (#4960) directly for CONTENT_EXTRACTION_GENERAL.\n\nExtract article title, journal and publication year from https://doi.org/10.1038/171737a0.\n\nThe returned title was “Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid”, published in Nature in 1953. This one public citation tests extraction of three bibliographic fields.\n\nTest escrow charged 0.01 test USDC in epoch 227. https://devnode.telegraphprotocol.com/v1/blocks/227/deliveries/0xa8e68d88f261a2e2883f1fac55f189dbe7851191d646f429845361cc1edf491a"
+      }
+    }
+  },
+  "gaps": [
+    "All calls selected third-party miners directly on one UTC date. They do not establish use of our miners, ranked routing, independent consumers or repeat use on another day.",
+    "Each mission refers to a recorded example. Reusing a receipt across missions adds no deliveries. The mapping describes relevance, not an application integration.",
+    "The two LLM evaluation calls returned provider errors. The Model Economy example uses a related CSV task check instead. The protocol knowledge intent has no assigned catalog mission.",
+    "Three HTTP 500 responses had no matched receipt. The cost total includes matched deliveries only."
+  ],
+  "failedAttempts": [
+    {
+      "at": "2026-12-19T15:04:09.919Z",
+      "intent": "SKU_IN_STOCK_GENERAL",
+      "miner": "shelf-truth",
+      "httpStatus": 500
+    },
+    {
+      "at": "2026-12-19T15:06:11.042Z",
+      "intent": "SKU_IN_STOCK_GENERAL",
+      "miner": "atlas-telegraph",
+      "httpStatus": 500
+    },
+    {
+      "at": "2026-12-19T15:06:15.651Z",
+      "intent": "CARRIER_SERVICEABILITY_GENERAL",
+      "miner": "car-indiapost",
+      "httpStatus": 500
+    }
+  ]
+}

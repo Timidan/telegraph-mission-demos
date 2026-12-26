@@ -1,0 +1,72 @@
+{
+  "registration_id": 6551,
+  "intent": "GAS_PRICE_GENERAL",
+  "started_utc": "2026-12-26T03:15:57.236113+00:00",
+  "method": "POST",
+  "path": "/gas-price",
+  "scored_field": "gas_price_gwei",
+  "example": {
+    "request": {
+      "chain": "ethereum"
+    },
+    "status": 200,
+    "seconds": 0.6,
+    "response": {
+      "chain": "ethereum",
+      "gas_price_gwei": 0.063424387,
+      "as_of": "2026-12-26T03:15:58Z"
+    }
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.44,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "observations": [
+    {
+      "started_utc": "2026-12-22T04:44:56.463872+00:00",
+      "example_status": 200,
+      "seconds": 1.608,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T08:06:46.622932+00:00",
+      "example_status": 200,
+      "seconds": 1.712,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:04:11.331831+00:00",
+      "example_status": 200,
+      "seconds": 2.085,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T09:59:57.828522+00:00",
+      "example_status": 200,
+      "seconds": 1.347,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T10:51:56.232948+00:00",
+      "example_status": 200,
+      "seconds": 1.436,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-22T11:57:00.977896+00:00",
+      "example_status": 200,
+      "seconds": 2.702,
+      "empty_status": 422
+    },
+    {
+      "started_utc": "2026-12-26T03:15:57.236113+00:00",
+      "example_status": 200,
+      "seconds": 0.6,
+      "empty_status": 422
+    }
+  ]
+}

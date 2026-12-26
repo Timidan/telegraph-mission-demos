@@ -1,0 +1,47 @@
+version: '1'
+kind: miner
+slug: timidan-video-verification
+protocol: generic
+name: NASA video rendition check
+description: Match a NASA MP4 asset URL to its archive manifest and explicit animation
+  credits in the title and description.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /video-verification
+  external_path: /s2p2/miners/video-verification
+  method: POST
+  description: Match a NASA MP4 asset URL to its archive manifest and explicit animation
+    credits in the title and description.
+  intents:
+  - VIDEO_VERIFICATION_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: video_url
+        type: string
+        description: URL of the video
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: verdict
+  supported_intents:
+  - VIDEO_VERIFICATION_GENERAL
+intent_mapping:
+  VIDEO_VERIFICATION_GENERAL:
+    endpoint: /video-verification
+    input:
+      video_url:
+        from: video_url
+        how: Preserve the supplied text exactly. Match a NASA MP4 asset URL to its
+          archive manifest and explicit animation credits in the title and description.
+    output:
+      verdict:
+        path: verdict
+      evidence:
+        path: evidence
+      summary:
+        path: summary
+errors:
+  message_path: error

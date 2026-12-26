@@ -1,0 +1,62 @@
+version: '1'
+kind: miner
+slug: timidan-loan-interest-rate-quote
+protocol: generic
+name: Published interest rates
+description: Look up US mortgage averages, prime, EFFR, OBFR and SOFR, UK Bank Rate, published
+  SONIA and the UK ten-year nominal par gilt yield. The Canadian overnight target is unchanged
+  Bank of Canada data available free at www.bankofcanada.ca.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /loan-interest-rate-quote
+  external_path: /s2p2/miners/loan-interest-rate-quote
+  method: POST
+  description: Look up US mortgage averages, prime, EFFR, OBFR and SOFR, UK Bank Rate,
+    published SONIA and the UK ten-year nominal par gilt yield. The Canadian overnight
+    target is unchanged Bank of Canada data available free at www.bankofcanada.ca.
+  intents:
+  - LOAN_INTEREST_RATE_QUOTE_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: rate
+        type: string
+        description: Published benchmark name or series identifier such as IUDMNPY, IUDSOIA,
+          IUDBEDR or V39079.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: rate_pct
+  supported_intents:
+  - LOAN_INTEREST_RATE_QUOTE_GENERAL
+intent_mapping:
+  LOAN_INTEREST_RATE_QUOTE_GENERAL:
+    endpoint: /loan-interest-rate-quote
+    input:
+      rate:
+        from: rate
+    output:
+      rate_pct:
+        path: rate_pct
+errors:
+  message_path: error
+input_schema:
+  type: object
+  required:
+  - rate
+  properties:
+    rate:
+      type: string
+      minLength: 1
+      maxLength: 256
+output_schema:
+  type: object
+  required:
+  - rate_pct
+  properties:
+    rate_pct:
+      type: number
+      minimum: 0
+      maximum: 100

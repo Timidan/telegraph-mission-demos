@@ -1,0 +1,50 @@
+version: '1'
+kind: miner
+slug: timidan-llm-output-evaluation
+protocol: generic
+name: Checkable output evaluation
+description: Evaluate the supplied answer against cited facts, an explicit answer
+  key, exact arithmetic or checkable format requirements.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /llm-output-evaluation
+  external_path: /s2p2/miners/llm-output-evaluation
+  method: POST
+  description: Evaluate the supplied answer against cited facts, an explicit answer
+    key, exact arithmetic or checkable format requirements.
+  intents:
+  - LLM_OUTPUT_EVALUATION_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: task
+        type: string
+        description: Original task with the supplied sources, reference answer or
+          measurable requirements. Preserve source labels.
+        intents:
+        - '*'
+      - name: output
+        type: string
+        description: The actual response being evaluated, preserving citations and
+          formatting.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: rating
+  supported_intents:
+  - LLM_OUTPUT_EVALUATION_GENERAL
+intent_mapping:
+  LLM_OUTPUT_EVALUATION_GENERAL:
+    endpoint: /llm-output-evaluation
+    input:
+      task:
+        from: task
+      output:
+        from: output
+    output:
+      rating:
+        path: rating
+errors:
+  message_path: error

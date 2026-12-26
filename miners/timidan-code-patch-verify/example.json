@@ -1,0 +1,3 @@
+{
+  "patch": "kites/invoices@92b231e333f1d3908eb31ee71d46239937559d6c; required: build, unit, audit; approved CI record: kites/invoices@92b231e333f1d3908eb31ee71d46239937559d6c, release #23, completed success; build=pass, unit=pass, audit=success"
+}
