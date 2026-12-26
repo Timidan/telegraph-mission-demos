@@ -14,7 +14,7 @@ The interactive demo reads recorded data without a wallet or a network call. Dow
 
 ## Registrations
 
-Status reflects the December 26, 2026 Ethereum Sepolia snapshot. Active, ungraded miners answered direct checks and had no graded validator decisions. The three records marked Registered on Sepolia link to their transactions. They show service checks separately from validator grades. The EUR and SEK endpoints share a reciprocal pricing method. The comparison table in each evaluator example uses the same held-out decisions for both scorers. The new public examples are separate. The [second run](evaluators/Telegraph-adapters-replay-26.json) preserves all 24 comparisons, including seven errors. The six additional walkthroughs show how to reproduce individual decisions from registered weights. Network status is shown separately from the hosted result. The football services check different outputs for a completed match and a yes/no assertion about an event.
+Status reflects the December 26, 2026 Ethereum Sepolia snapshot. Active, ungraded miners answered direct checks and had no graded validator decisions. The records marked Registered on Sepolia link to their transactions. They show service checks separately from validator grades. The EUR and SEK endpoints share a reciprocal pricing method. The comparison table in each evaluator example uses the same held-out decisions for both scorers. The new public examples are separate. The [second run](evaluators/Telegraph-adapters-replay-26.json) preserves all 24 comparisons, including seven errors. The six additional walkthroughs show how to reproduce individual decisions from registered weights. Network status is shown separately from the hosted result. The football services check different outputs for a completed match and a yes/no assertion about an event.
 
 ### Miners
 
@@ -58,6 +58,9 @@ Status reflects the December 26, 2026 Ethereum Sepolia snapshot. Active, ungrade
 | [Support ticket outcomes](miners/timidan-customer-ticket-resolution/) | [Registered on Sepolia · #7189](https://timidan.github.io/telegraph-mission-demos/#miner-7189) | `CUSTOMER_TICKET_RESOLUTION_GENERAL` |
 | [Consumer feedback sentiment](miners/timidan-sentiment-analysis/) | [Registered on Sepolia · #7190](https://timidan.github.io/telegraph-mission-demos/#miner-7190) | `SENTIMENT_ANALYSIS_GENERAL` |
 | [UK government news search](miners/timidan-news-search/) | [Registered on Sepolia · #7191](https://timidan.github.io/telegraph-mission-demos/#miner-7191) | `NEWS_SEARCH_GENERAL` |
+| [Check a country statistic](miners/timidan-fact-check/) | [Registered on Sepolia · #7192](https://timidan.github.io/telegraph-mission-demos/#miner-7192) | `FACT_CHECK_GENERAL` |
+| [Look up an exoplanet measurement](miners/timidan-research-query/) | [Registered on Sepolia · #7193](https://timidan.github.io/telegraph-mission-demos/#miner-7193) | `RESEARCH_QUERY_GENERAL` |
+| [Compare Lightning cable features](miners/timidan-product-authenticity/) | [Registered on Sepolia · #7194](https://timidan.github.io/telegraph-mission-demos/#miner-7194) | `PRODUCT_AUTHENTICITY_GENERAL` |
 
 ### Evaluators
 

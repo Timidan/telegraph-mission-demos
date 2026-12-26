@@ -1,0 +1,58 @@
+{
+  "registration_id": 7192,
+  "intent": "FACT_CHECK_GENERAL",
+  "started_utc": "2026-12-26T04:09:29.459315+00:00",
+  "method": "POST",
+  "path": "https://sanctions.eval.timidan.xyz/s2p2/miners/fact-check",
+  "scored_field": "verdict",
+  "example": {
+    "request": {
+      "claim": "In 2023, Canada's population exceeded 39 million people."
+    },
+    "status": 200,
+    "seconds": 0.46,
+    "response": {
+      "claim": "In 2023, Canada's population exceeded 39 million people.",
+      "verdict": "True",
+      "reasoning": "World Bank WDI reports 40,049,088 people for Canada in 2023 (Population, total). Tested 40,049,088 > 39,000,000. Series updated 2026-12-16.",
+      "sources": [
+        "https://api.worldbank.org/v2/country/CAN/indicator/SP.POP.TOTL?format=json&date=2023&per_page=400&source=2",
+        "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=2023&per_page=400&source=2"
+      ]
+    }
+  },
+  "second_example": {
+    "request": {
+      "claim": "Life expectancy at birth in the United States was over 80 years in 2022."
+    },
+    "status": 200,
+    "seconds": 0.489,
+    "response": {
+      "claim": "Life expectancy at birth in the United States was over 80 years in 2022.",
+      "verdict": "False",
+      "reasoning": "World Bank WDI reports 77.4341463414634 years for United States in 2022 (Life expectancy at birth, total (years)). Tested 77.4341463414634 > 80. Series updated 2026-12-16.",
+      "sources": [
+        "https://api.worldbank.org/v2/country/USA/indicator/SP.DYN.LE00.IN?format=json&date=2022&per_page=400&source=2",
+        "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?format=json&date=2022&per_page=400&source=2"
+      ]
+    }
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.484,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "unsupported": {
+    "request": {
+      "claim": "The capital of Australia is Sydney."
+    },
+    "status": 422,
+    "seconds": 0.48,
+    "response": {
+      "error": "Use a dated country population, life expectancy, electricity, urban share or internet usage claim."
+    }
+  }
+}

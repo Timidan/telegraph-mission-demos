@@ -1,0 +1,72 @@
+version: '1'
+kind: miner
+slug: timidan-product-authenticity
+protocol: generic
+name: Apple Lightning cable inspection
+description: Compare physical signs on both connectors of a cable sold as an Apple
+  Lightning to USB-A cable with Apple's illustrated guide. Report likely authenticity
+  only when both ends agree. This is a visual assessment of user observations.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /product-authenticity
+  external_path: /s2p2/miners/product-authenticity
+  method: POST
+  description: Compare two or more distinct observations per connector against Apple's
+    guide at https://support.apple.com/en-us/111103. Incomplete or conflicting reports
+    return HTTP 422. Excludes USB-C and third-party cables.
+  intents:
+  - PRODUCT_AUTHENTICITY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: product
+        type: string
+        description: >-
+          Use Apple Lightning to USB-A cable; Lightning: one piece, gray insert;
+          USB-A: gold contacts, flat shell. Other observations include square
+          contacts, black insert, silver contacts on USB-A and notched insulator.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: verdict
+  supported_intents:
+  - PRODUCT_AUTHENTICITY_GENERAL
+intent_mapping:
+  PRODUCT_AUTHENTICITY_GENERAL:
+    endpoint: /product-authenticity
+    input:
+      product:
+        from: product
+    output:
+      verdict:
+        path: verdict
+      authentic:
+        path: authentic
+errors:
+  message_path: error
+input_schema:
+  type: object
+  required:
+  - product
+  properties:
+    product:
+      type: string
+      minLength: 1
+output_schema:
+  type: object
+  required:
+  - verdict
+  - authentic
+  properties:
+    verdict:
+      type: string
+      enum:
+      - Authentic
+      - Likely authentic
+      - Likely counterfeit
+      - Counterfeit
+      - Inconclusive
+    authentic:
+      type: boolean

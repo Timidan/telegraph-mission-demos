@@ -1,0 +1,64 @@
+{
+  "registration_id": 7194,
+  "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+  "started_utc": "2026-12-26T04:09:39.890505+00:00",
+  "method": "POST",
+  "path": "https://sanctions.eval.timidan.xyz/s2p2/miners/product-authenticity",
+  "scored_field": "verdict",
+  "example": {
+    "request": {
+      "product": "Apple Lightning to USB-A cable; Lightning: one piece, rounded gold contacts, gray insert; USB-A: trapezoidal interlocks, gold contacts, flat shell"
+    },
+    "status": 200,
+    "seconds": 0.481,
+    "response": {
+      "product": "Apple-branded Lightning to USB-A cable",
+      "verdict": "Likely authentic",
+      "authentic": true,
+      "evidence": [
+        "Lightning end: one piece, rounded gold contacts, gray insert",
+        "USB-A end: trapezoidal interlocks, gold contacts, flat shell",
+        "Reported features agree with Apple's original examples.",
+        "Visual comparison only. It cannot certify a particular unit.",
+        "https://support.apple.com/en-us/111103"
+      ]
+    }
+  },
+  "second_example": {
+    "request": {
+      "product": "Apple-branded Lightning to USB cable; Lightning: rough finish, square contacts, white insert; USB: right-angle interlocks, silver-plated contacts, notched insulator"
+    },
+    "status": 200,
+    "seconds": 0.506,
+    "response": {
+      "product": "Apple-branded Lightning to USB-A cable",
+      "verdict": "Likely counterfeit",
+      "authentic": false,
+      "evidence": [
+        "Lightning end: rough finish, square contacts, white insert",
+        "USB-A end: right angle interlocks, silver plated contacts, notched insulator",
+        "Reported features agree with Apple's counterfeit or uncertified examples.",
+        "Visual comparison only. It cannot certify a particular unit.",
+        "https://support.apple.com/en-us/111103"
+      ]
+    }
+  },
+  "missing_fields": {
+    "request": {},
+    "status": 422,
+    "seconds": 0.48,
+    "response": {
+      "error": "Supply the documented, nonempty string parameters."
+    }
+  },
+  "unsupported": {
+    "request": {
+      "product": "Apple Lightning to USB-A cable; Lightning: one piece, gray insert; USB-A: gold contacts, notched insulator"
+    },
+    "status": 422,
+    "seconds": 0.443,
+    "response": {
+      "error": "The reported signs conflict. The cable needs further inspection."
+    }
+  }
+}

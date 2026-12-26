@@ -1,0 +1,68 @@
+version: '1'
+kind: miner
+slug: timidan-fact-check
+protocol: generic
+name: Country statistics fact check
+description: Check one dated claim about population, life expectancy at birth, electricity
+  access, urban share or internet usage against World Bank annual data. Get the observed
+  value, comparison and source links.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /fact-check
+  external_path: /s2p2/miners/fact-check
+  method: POST
+  description: Check one dated claim about population, life expectancy at birth, electricity
+    access, urban share or internet usage against World Bank annual data. Get the
+    observed value, comparison and source links.
+  intents:
+  - FACT_CHECK_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: claim
+        type: string
+        description: One country, one completed year and one numerical assertion with
+          units. For example, in 2023 Canada's population exceeded 39 million people.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: verdict
+  supported_intents:
+  - FACT_CHECK_GENERAL
+intent_mapping:
+  FACT_CHECK_GENERAL:
+    endpoint: /fact-check
+    input:
+      claim:
+        from: claim
+    output:
+      verdict:
+        path: verdict
+errors:
+  message_path: error
+input_schema:
+  type: object
+  required:
+  - claim
+  properties:
+    claim:
+      type: string
+      minLength: 1
+      maxLength: 256
+output_schema:
+  type: object
+  required:
+  - verdict
+  properties:
+    verdict:
+      type: string
+      enum:
+      - 'True'
+      - Mostly True
+      - Mixed
+      - Misleading
+      - Mostly False
+      - 'False'
+      - Unverified

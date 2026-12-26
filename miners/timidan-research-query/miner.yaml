@@ -1,0 +1,70 @@
+version: '1'
+kind: miner
+slug: timidan-research-query
+protocol: generic
+name: Exoplanet measurements with citations
+description: Answer one question about the orbital period, radius, eccentricity, semi-major
+  axis or equilibrium temperature of a named exoplanet. Return the NASA archive query,
+  reported value and available uncertainty.
+base_url: https://sanctions.eval.timidan.xyz
+endpoints:
+- path: /research-query
+  external_path: /s2p2/miners/research-query
+  method: POST
+  description: Answer one question about the orbital period, radius, eccentricity,
+    semi-major axis or equilibrium temperature of a named exoplanet. Return the NASA
+    archive query, reported value and available uncertainty.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  content_type: application/json
+  params:
+    body:
+      required:
+      - name: question
+        type: string
+        description: Ask about one planet and one supported parameter. Include its
+          public catalog designation, such as TRAPPIST-1 e. Only the designation and
+          field are sent to NASA.
+        intents:
+        - '*'
+semantics:
+  signal_mapping:
+    label_field: brief
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /research-query
+    input:
+      question:
+        from: question
+        how: Keep the planet designation and requested parameter in one question.
+    output:
+      answer:
+        path: answer
+      source_count:
+        path: source_count
+      sources:
+        path: sources
+      brief:
+        path: brief
+errors:
+  message_path: error
+input_schema:
+  type: object
+  required:
+  - question
+  properties:
+    question:
+      type: string
+      minLength: 1
+      maxLength: 256
+output_schema:
+  type: object
+  required:
+  - brief
+  properties:
+    brief:
+      type: string
+      minLength: 1
+      maxLength: 80
