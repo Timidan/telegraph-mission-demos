@@ -6,7 +6,7 @@ A buyer checking an invoice needs to know which amount cleared. A reviewer needs
 
 ## Try three checks
 
-1. [Reconcile an invoice](https://timidan.github.io/telegraph-mission-demos/#miner-6504). Compare the recorded request with its response, then choose **Missing input**. Each miner directory includes a standalone HTTP server, its registered manifest and a replayable request.
+1. [Reconcile an invoice](https://timidan.github.io/telegraph-mission-demos/#miner-6504). Compare the recorded request with its response, then choose **Missing input**. Open **Run this miner** for instructions, inputs and recovery steps.
 2. [Review a headcount](https://timidan.github.io/telegraph-mission-demos/#eval-1804). Pick the subsidiary or the group. The score reveals which answer the evaluator preferred and how that decision compares with the reference. Across the seven canonical adapters, five picked the supported answer in a fresh example. Headcount and latitude exposed errors. All seven rejected empty batches.
 3. [Trace a water-level check](mcp/#san-francisco-water-level-on-december-26). Match the network signal to NOAA at the same station, time and datum. The December 19 index separately covers 22 matched deliveries from third-party miners.
 
@@ -14,11 +14,11 @@ The interactive demo reads recorded data without a wallet or a network call. Dow
 
 ## Registrations
 
-Status reflects the December 26, 2026 Ethereum Sepolia snapshot. Active, ungraded miners answered direct checks and had no graded validator decisions. The records marked Registered on Sepolia link to their transactions. They show service checks separately from validator grades. The EUR and SEK endpoints share a reciprocal pricing method. The comparison table in each evaluator example uses the same held-out decisions for both scorers. The new public examples are separate. The [second run](evaluators/Telegraph-adapters-replay-26.json) preserves all 24 comparisons, including seven errors. The six additional walkthroughs show how to reproduce individual decisions from registered weights. Network status is shown separately from the hosted result. The football services check different outputs for a completed match and a yes/no assertion about an event.
+Status reflects the December 26, 2026 Ethereum Sepolia snapshot except where a later check is dated. Active, ungraded miners answered direct checks and had no graded validator decisions. The records marked Registered on Sepolia link to their transactions. They show service checks separately from validator grades. The EUR and SEK endpoints share a reciprocal pricing method. The comparison table in each evaluator example uses the same held-out decisions for both scorers. The new public examples are separate. The [second run](evaluators/Telegraph-adapters-replay-26.json) preserves all 24 comparisons, including seven errors. The six additional walkthroughs show how to reproduce individual decisions from registered weights. Network status is shown separately from the hosted result. The football services check different outputs for a completed match and a yes/no assertion about an event.
 
 ### Miners
 
-| Walkthrough and source | Registration | Intent |
+| Walkthrough | Registration | Intent |
 | --- | --- | --- |
 | [Clinical literature search](miners/timidan-academic-search/) | [Approved · #6500](https://timidan.github.io/telegraph-mission-demos/#miner-6500) | `ACADEMIC_SEARCH_GENERAL` |
 | [Dated company headcount](miners/timidan-b2b-identity-enrichment/) | [Active, ungraded · #6501](https://timidan.github.io/telegraph-mission-demos/#miner-6501) | `B2B_IDENTITY_ENRICHMENT_GENERAL` |
@@ -61,10 +61,12 @@ Status reflects the December 26, 2026 Ethereum Sepolia snapshot. Active, ungrade
 | [Check a country statistic](miners/timidan-fact-check/) | [Registered on Sepolia · #7192](https://timidan.github.io/telegraph-mission-demos/#miner-7192) | `FACT_CHECK_GENERAL` |
 | [Look up an exoplanet measurement](miners/timidan-research-query/) | [Registered on Sepolia · #7193](https://timidan.github.io/telegraph-mission-demos/#miner-7193) | `RESEARCH_QUERY_GENERAL` |
 | [Compare Lightning cable features](miners/timidan-product-authenticity/) | [Registered on Sepolia · #7194](https://timidan.github.io/telegraph-mission-demos/#miner-7194) | `PRODUCT_AUTHENTICITY_GENERAL` |
+| [One ETH quote in USDC](miners/timidan-optimal-execution-route/) | [Active, ungraded · #7023 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-7023) | `OPTIMAL_EXECUTION_ROUTE_GENERAL` |
+| [Pool reserves in USD](miners/timidan-liquidity-depth-verify/) | [Active, ungraded · #6700 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6700) | `LIQUIDITY_DEPTH_VERIFY_GENERAL` |
 
 ### Evaluators
 
-| Walkthrough and source | Registration | Intent |
+| Walkthrough | Registration | Intent |
 | --- | --- | --- |
 | [Company headcount evaluator](evaluators/B2B_IDENTITY_ENRICHMENT/) | [Canonical · #1804](https://timidan.github.io/telegraph-mission-demos/#eval-1804) | `B2B_IDENTITY_ENRICHMENT_GENERAL` |
 | [Contract compliance evaluator](evaluators/CONTRACT_OBLIGATION_AUDIT/) | [Canonical · #1798](https://timidan.github.io/telegraph-mission-demos/#eval-1798) | `CONTRACT_OBLIGATION_AUDIT_GENERAL` |
