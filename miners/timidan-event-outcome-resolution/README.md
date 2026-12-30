@@ -2,7 +2,7 @@
 
 Resolve a yes-or-no football question from a completed match, including the effect of a penalty shootout on the winner.
 
-[Telegraph miner #6503](https://devnode.telegraphprotocol.com/api/miners/6503) serves `EVENT_OUTCOME_RESOLUTION_GENERAL`. The [registered manifest](miner.yaml) selects `outcome` for scoring.
+[Telegraph miner #6503](https://devnode.telegraphprotocol.com/api/miners/6503) serves `EVENT_OUTCOME_RESOLUTION_GENERAL`. The [registered manifest](miner.yaml) labels the response with `outcome`. The [intent](https://devnode.telegraphprotocol.com/engine/v1/intents/EVENT_OUTCOME_RESOLUTION_GENERAL) scores the matching boolean `resolved_yes`.
 
 ## Follow the recorded example
 

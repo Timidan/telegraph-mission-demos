@@ -63,6 +63,18 @@ Status reflects the December 26, 2026 Ethereum Sepolia snapshot except where a l
 | [Compare Lightning cable features](miners/timidan-product-authenticity/) | [Registered on Sepolia · #7194](https://timidan.github.io/telegraph-mission-demos/#miner-7194) | `PRODUCT_AUTHENTICITY_GENERAL` |
 | [One ETH quote in USDC](miners/timidan-optimal-execution-route/) | [Active, ungraded · #7023 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-7023) | `OPTIMAL_EXECUTION_ROUTE_GENERAL` |
 | [Pool reserves in USD](miners/timidan-liquidity-depth-verify/) | [Active, ungraded · #6700 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6700) | `LIQUIDITY_DEPTH_VERIFY_GENERAL` |
+| [FAA departure delay notices](miners/timidan-travel-disruption/) | [Active, ungraded · #6511 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6511) | `TRAVEL_DISRUPTION_GENERAL` |
+| [Driving time between public landmarks](miners/timidan-route-eta/) | [Active, ungraded · #6553 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6553) | `ROUTE_ETA_GENERAL` |
+| [Aave supply APY in basis points](miners/timidan-crypto-yield-rate/) | [Active, ungraded · #6647 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6647) | `CRYPTO_YIELD_RATE_GENERAL` |
+| [Bitcoin and Ether market caps](miners/timidan-financial-data/) | [Active, ungraded · #6650 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6650) | `FINANCIAL_DATA_GENERAL` |
+| [MLB home score by fixture date](miners/timidan-sports-score/) | [Active, ungraded · #6655 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6655) | `SPORTS_SCORE_GENERAL` |
+| [Ethereum token balance in whole units](miners/timidan-wallet-balance-check/) | [Active, ungraded · #6656 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6656) | `WALLET_BALANCE_CHECK_GENERAL` |
+| [Amtrak private room refunds](miners/timidan-fare-rule-verify/) | [Active, ungraded · #6670 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6670) | `FARE_RULE_VERIFY_GENERAL` |
+| [Raspberry Pi stock by SKU](miners/timidan-sku-in-stock/) | [Active, ungraded · #6696 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6696) | `SKU_IN_STOCK_GENERAL` |
+| [CAISO hourly power prices](miners/timidan-grid-power-price/) | [Active, ungraded · #6698 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6698) | `GRID_POWER_PRICE_GENERAL` |
+| [Hourly forecast highs and lows](miners/timidan-weather-forecast/) | [Active, ungraded · #6702 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6702) | `WEATHER_FORECAST_GENERAL` |
+| [Circle USDC reserve reports](miners/timidan-asset-reserve-attestation/) | [Active, ungraded · #6713 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6713) | `ASSET_RESERVE_ATTESTATION_GENERAL` |
+| [Receipt and payment reconciliation](miners/timidan-commerce-purchase-verify/) | [Active, ungraded · #7031 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-7031) | `COMMERCE_PURCHASE_VERIFY_GENERAL` |
 
 ### Evaluators
 
