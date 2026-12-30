@@ -75,6 +75,7 @@ Status reflects the December 26, 2026 Ethereum Sepolia snapshot except where a l
 | [Hourly forecast highs and lows](miners/timidan-weather-forecast/) | [Active, ungraded · #6702 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6702) | `WEATHER_FORECAST_GENERAL` |
 | [Circle USDC reserve reports](miners/timidan-asset-reserve-attestation/) | [Active, ungraded · #6713 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-6713) | `ASSET_RESERVE_ATTESTATION_GENERAL` |
 | [Receipt and payment reconciliation](miners/timidan-commerce-purchase-verify/) | [Active, ungraded · #7031 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-7031) | `COMMERCE_PURCHASE_VERIFY_GENERAL` |
+| [DNS response status](miners/timidan-email-security/) | [Active, ungraded · #7025 · Dec 30, 2026](https://timidan.github.io/telegraph-mission-demos/#miner-7025) | `EMAIL_SECURITY_GENERAL` |
 
 ### Evaluators
 

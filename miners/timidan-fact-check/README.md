@@ -14,7 +14,7 @@ Canada’s population in 2023 is compared with 39 million. Open the first source
 }
 ```
 
-The HTTPS request returned HTTP 200 in 0.46 seconds. The scored field is `verdict`.
+The HTTPS request returned HTTP 200 in 0.46 seconds. The registered label is `verdict`.
 
 ```json
 {
@@ -27,6 +27,16 @@ The HTTPS request returned HTTP 200 in 0.46 seconds. The scored field is `verdic
   ]
 }
 ```
+
+## Try another country
+
+Use one numerical assertion. For population, keep the year first and replace the country and threshold in the example below. A question starting with “Was” can return HTTP 422. Restate it in this format and compare the verdict with the cited series. The service requests the indicator and year from the World Bank.
+
+```json
+{"claim":"In 2022, Japan's population exceeded 120 million people."}
+```
+
+Replace the contents of `example.json` in your working copy or save the new request as `lookup.json` and use `@lookup.json` in the command below. In 2022, the World Bank reported 125,124,989 people for Japan. Raising the threshold to 130 million changes the result from True to False. On HTTP 503, wait and retry.
 
 ## Replay the requests
 

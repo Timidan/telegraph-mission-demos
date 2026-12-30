@@ -14,7 +14,7 @@ Read the orbital period of TRAPPIST-1 e in days. The source URL contains the exa
 }
 ```
 
-The HTTPS request returned HTTP 200 in 1.797 seconds. The scored field is `brief`.
+The HTTPS request returned HTTP 200 in 1.797 seconds. The registered label is `brief`.
 
 ```json
 {
@@ -26,6 +26,16 @@ The HTTPS request returned HTTP 200 in 1.797 seconds. The scored field is `brief
   "brief": "TRAPPIST-1 e has a reported orbital period of 6.101013 days."
 }
 ```
+
+## Try another planet
+
+For an orbital period, change only the catalog name in this request. Put the unit after the planet name. If “in days” precedes the name, HTTP 422 can result. Move it to the end and retry. NASA receives the planet designation and the requested measurement.
+
+```json
+{"question":"What is the orbital period of Kepler-186 f in days?"}
+```
+
+Replace the contents of `example.json` in your working copy or save the new request as `lookup.json` and use `@lookup.json` in the command below. The December 30 lookup returned 129.9441 days for Kepler-186 f. Check the reported errors and reference in the answer before reusing it. On HTTP 503, wait and retry.
 
 ## Replay the requests
 

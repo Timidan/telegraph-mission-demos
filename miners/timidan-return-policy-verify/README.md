@@ -4,6 +4,8 @@ Check how opening an IKEA purchase changes the standard US return window, or loo
 
 [Telegraph miner #6672](https://devnode.telegraphprotocol.com/api/miners/6672) serves `RETURN_POLICY_VERIFY_GENERAL`. The [registered manifest](miner.yaml) selects `return_window_days` for scoring.
 
+Set `retailer` to `IKEA US (opened)`, `IKEA US (unopened)` or `Apple Store US`. Both `IKEA` and `IKEA US` default to new, unopened goods. If you do not know the item’s condition, check it before using the number of days. Read the returned conditions for proof of purchase and exceptions.
+
 ## Follow the recorded example
 
 The first lookup started on December 26, 2026 at 03:31:02 UTC. To inspect the requests and the full responses offline, run `python3 -m json.tool demo.json`.
